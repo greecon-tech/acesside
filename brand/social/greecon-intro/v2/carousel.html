@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Greecon, an Ace’s Side initiative: carousel, 5 slides, 1080 x 1350</title>
+<style>
+/* Carousel (Brand Book: 1080 x 1350 portrait, one idea per slide). Black (Light) version of the brand: Void ink on Bone.
+   Rules of this system:
+   - A strict 96px margin on all sides (Instagram's grid crop trims the edges), content on one left edge.
+   - Michroma for the display words, Inter for the sentences. Nothing under 28px (it must read on a phone).
+   - One accent only: Greecon's own green, used only for its mark. No leaves, globes or gradients.
+   - The G is the one image: large on the cover and the close, small as a signature in between. */
+@font-face{font-family:Michroma;src:url(../../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
+@font-face{font-family:Inter;src:url(../../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
+@page{size:1080px 1350px;margin:0}
+:root{--void:#050505;--bone:#F7F1E8;--m:96px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bone);color:var(--void);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bone);padding:var(--m);break-after:page;page-break-after:always}
+.slide:last-child{break-after:auto;page-break-after:auto}
+/* constant top bar */
+.top{display:flex;justify-content:space-between;align-items:center;height:64px}
+.lockup{display:flex;align-items:center;gap:18px}
+.lockup img{height:64px;width:auto;display:block}
+.lockup span{font:400 22px/1 Michroma;letter-spacing:.12em;position:relative;top:1px}
+.count{font:400 26px/1 Michroma;letter-spacing:.12em}
+.label{font:400 26px/1.3 Michroma;letter-spacing:.16em;text-transform:uppercase}
+h1,h2{font:400 72px/1.22 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none}
+.lede{font:500 40px/1.38 Inter;letter-spacing:-.005em}
+.body{font:400 40px/1.42 Inter}
+.rule{height:3px;background:var(--void);width:100%}
+.sig{position:absolute;left:var(--m);bottom:var(--m);height:76px;width:auto}  /* small G signature */
+
+/* 1  cover */
+.s1 .label{margin-top:176px}
+.s1 h1{margin-top:34px;font-size:88px;line-height:1.2}
+.s1 .lede{position:absolute;left:var(--m);top:842px;width:420px;font-size:37px}
+.s1 .g-big{position:absolute;right:var(--m);top:826px;height:620px;width:auto}
+.s1 .by{position:absolute;left:var(--m);bottom:var(--m);font:600 30px/1.3 Inter}
+.s1 .status{position:absolute;left:var(--m);bottom:calc(var(--m) + 46px);display:flex;align-items:center;gap:14px;font:400 28px/1.2 Inter}
+.s1 .status i{width:14px;height:14px;background:var(--void);display:block}
+
+/* 2  the turn */
+.s2 h1{margin-top:300px}
+.s2 .rule{margin:64px 0 54px}
+.s2 .body{max-width:800px}
+.s2 .body p+p{margin-top:.5em}
+
+/* 3  energy land water */
+.s3 .label{margin-top:120px}
+.s3 h2{margin-top:36px;font-size:116px;line-height:1.16;letter-spacing:.1em}
+.s3 .rule{margin:56px 0 46px}
+.s3 .body{max-width:820px}
+
+/* 4  how */
+.s4 .label{margin-top:120px}
+.s4 .rows{margin-top:44px;list-style:none;border-top:3px solid var(--void)}
+.s4 .rows li{padding:30px 0 28px;border-bottom:1px solid var(--void)}
+.s4 .rows h2{font-size:56px;line-height:1.2}
+.s4 .rows p{margin-top:14px;font:400 34px/1.38 Inter;max-width:820px}
+.s4 .note{margin-top:36px;font:500 32px/1.3 Inter}
+
+/* 5  close */
+.s5 h1{margin-top:176px;font-size:88px;line-height:1.2}
+.s5 .body{margin-top:50px;max-width:800px;font-size:40px}
+.s5 .close{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);border-top:3px solid var(--void);padding-top:46px;display:flex;gap:56px;align-items:center}
+.s5 .close img{height:300px;width:auto;display:block;flex:none}
+.s5 .name{font:400 44px/1.2 Michroma;letter-spacing:.14em;text-transform:uppercase}
+.s5 .by{margin-top:12px;font:600 30px/1.3 Inter}
+.s5 .tag{margin-top:26px;font:400 26px/1.4 Michroma;letter-spacing:.12em;text-transform:uppercase}
+.s5 .url{margin-top:14px;font:500 30px/1.2 Inter}
+</style>
+<body>
+
+<section class="slide s1" data-n="1">
+  <header class="top"><div class="lockup"><img src="../../../aces-side-black-mark.svg" alt=""><span>ACE’S SIDE</span></div><span class="count">01 / 05</span></header>
+  <p class="label">Introducing Greecon</p>
+  <h1>Farmers<br>once read<br>the sky.</h1>
+  <p class="lede">Greecon is being built to connect the energy, water and land communities run on.</p>
+  <img class="g-big" data-bleed src="../greecon-g.png" alt="">
+  <p class="status"><i></i>In development</p>
+  <p class="by">An Ace’s Side initiative</p>
+</section>
+
+<section class="slide s2" data-n="2">
+  <header class="top"><div class="lockup"><img src="../../../aces-side-black-mark.svg" alt=""><span>ACE’S SIDE</span></div><span class="count">02 / 05</span></header>
+  <h1>Then we<br>got faster.</h1>
+  <div class="rule"></div>
+  <div class="body">
+    <p>Fields became mechanical.</p>
+    <p>Cities grew more polluted.</p>
+    <p>The distance between people and nature widened.</p>
+  </div>
+  <img class="sig" src="../greecon-g.png" alt="">
+</section>
+
+<section class="slide s3" data-n="3">
+  <header class="top"><div class="lockup"><img src="../../../aces-side-black-mark.svg" alt=""><span>ACE’S SIDE</span></div><span class="count">03 / 05</span></header>
+  <p class="label">The idea</p>
+  <h2>Energy.<br>Land.<br>Water.</h2>
+  <div class="rule"></div>
+  <p class="body">One unified technology for renewable energy, smart agriculture and water management.</p>
+  <img class="sig" src="../greecon-g.png" alt="">
+</section>
+
+<section class="slide s4" data-n="4">
+  <header class="top"><div class="lockup"><img src="../../../aces-side-black-mark.svg" alt=""><span>ACE’S SIDE</span></div><span class="count">04 / 05</span></header>
+  <p class="label">By design</p>
+  <ul class="rows">
+    <li><h2>Measure</h2><p>Real-time monitoring of energy, water and agriculture.</p></li>
+    <li><h2>Automate</h2><p>Automation of the operations that connect them.</p></li>
+    <li><h2>Decide</h2><p>Data-driven insight for communities, farmers and businesses.</p></li>
+  </ul>
+  <p class="note">Built on IoT and SCADA technologies.</p>
+  <img class="sig" src="../greecon-g.png" alt="">
+</section>
+
+<section class="slide s5" data-n="5">
+  <header class="top"><div class="lockup"><img src="../../../aces-side-black-mark.svg" alt=""><span>ACE’S SIDE</span></div><span class="count">05 / 05</span></header>
+  <h1>We are<br>building<br>it now.</h1>
+  <p class="body">Greecon is an Ace’s Side initiative: smart, accessible technology for natural resources.</p>
+  <div class="close">
+    <img src="../greecon-g.png" alt="">
+    <div>
+      <p class="name">Greecon</p>
+      <p class="by">An Ace’s Side initiative</p>
+      <p class="tag">Timeless. For humanity.</p>
+      <p class="url">acesside.com</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
