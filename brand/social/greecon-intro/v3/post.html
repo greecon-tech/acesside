@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>Greecon, an Ace’s Side initiative: single post, three brand colour versions, two sizes</title>
+<title>Greecon update from Ace’s Side: single post, three brand colour versions, two sizes</title>
 <style>
-/* One post. Three approved Ace's Side colour versions (set with ?v=light|night|primary) and two sizes
-   (?f=portrait 1080x1350 | square 1080x1080). Rules: 96px margin, nothing under 26px, one image (the G),
-   Michroma for display words, Inter for sentences. The G keeps Greecon's green wherever it reads (3:1 or better),
-   and goes to Stone on Charcoal where green would be too faint. */
+/* A communication, not a promotion: a plain update from Ace's Side. Text carries the post; both logos are small.
+   Three approved Ace's Side colour versions (?v=light|night|primary) and two sizes (?f=portrait 1080x1350 | square 1080x1080).
+   Rules: 96px margin, nothing under 26px, Michroma only for the small label and names, Inter for the message.
+   The G keeps Greecon's green where it reads (3:1 or better) and goes to Stone on Charcoal, where green would be too faint. */
 @font-face{font-family:Michroma;src:url(../../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
 @font-face{font-family:Inter;src:url(../../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,23 +20,25 @@ html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans
 .light .e-light,.night .e-night,.primary .e-primary{display:block}
 .light .g-color,.night .g-color,.primary .g-stone{display:block}
 
-.top{display:flex;justify-content:space-between;align-items:center;height:64px}
+.top{display:flex;align-items:center;height:64px}
 .lockup{display:flex;align-items:center;gap:16px}
 .lockup img{height:92px;width:auto;margin:-14px 0}
 .lockup span{font:400 22px/1 Michroma;letter-spacing:.12em;position:relative;top:1px}
-.url{font:500 28px/1 Inter}
-.label{margin-top:140px;font:400 26px/1.3 Michroma;letter-spacing:.16em;text-transform:uppercase}
-h1{margin-top:34px;font:400 72px/1.22 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none}
-.lede{margin-top:50px;font:500 40px/1.34 Inter;letter-spacing:-.005em;max-width:888px}
-.g{position:absolute;right:96px;top:930px;height:470px;width:auto}
-.desc{position:absolute;left:96px;bottom:96px;width:470px;font:400 32px/1.4 Inter}
+.label{margin-top:150px;font:400 26px/1.3 Michroma;letter-spacing:.16em;text-transform:uppercase}
+h1{margin-top:30px;font:700 80px/1.1 Inter;letter-spacing:-.02em;max-width:888px;text-wrap:balance}
+.body{margin-top:60px;max-width:800px;font:400 40px/1.45 Inter}
+.body p{text-wrap:pretty}
+.body p+p{margin-top:.9em}
+.sign{position:absolute;left:96px;bottom:96px;display:flex;align-items:center;gap:22px}
+.sign .g{height:76px;width:auto}
+.sign span{font:400 30px/1 Michroma;letter-spacing:.14em;text-transform:uppercase}
 
 /* square (1080 x 1080): the same system, tighter */
-.square .label{margin-top:74px}
-.square h1{font-size:64px;margin-top:26px}
-.square .lede{font-size:36px;max-width:570px;margin-top:34px}
-.square .g{height:420px;top:688px}
-.square .desc{font-size:28px;width:480px}
+.square .label{margin-top:70px}
+.square h1{font-size:64px;margin-top:24px}
+.square .body{margin-top:40px;font-size:34px}
+.square .sign .g{height:64px}
+.square .sign span{font-size:28px}
 </style>
 <body>
 <script>
@@ -51,14 +53,18 @@ h1{margin-top:34px;font:400 72px/1.22 Michroma;letter-spacing:.12em;text-transfo
       <img class="e e-primary" src="../../../aces-side-medium-mark.svg" alt="">
       <span>ACE’S SIDE</span>
     </div>
-    <span class="url">acesside.com</span>
   </header>
-  <p class="label">Introducing Greecon</p>
-  <h1>The world<br>runs on its<br>natural<br>resources.</h1>
-  <p class="lede">Greecon, an Ace’s Side initiative, is being built to help the world manage them.</p>
-  <img class="g g-color" data-bleed src="../greecon-g.png" alt="">
-  <img class="g g-stone" data-bleed src="../greecon-g-stone.png" alt="">
-  <p class="desc">One unified technology for natural resources operations.</p>
+  <p class="label">Update</p>
+  <h1>Ace’s Side is working on Greecon.</h1>
+  <div class="body">
+    <p>Greecon is an initiative with one aim: that the world manages its natural resources.</p>
+    <p>It is in development. It uses technology to connect the operations behind energy, water, agriculture and other natural resources in one place.</p>
+  </div>
+  <div class="sign">
+    <img class="g g-color" src="../greecon-g.png" alt="">
+    <img class="g g-stone" src="../greecon-g-stone.png" alt="">
+    <span>Greecon</span>
+  </div>
 </section>
 </body>
 </html>

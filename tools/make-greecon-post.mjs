@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Renders brand/social/greecon-intro/v3/post.html as one post in three Ace's Side colour versions
 // (light, night, primary) and two sizes (1080 x 1350, 1080 x 1080), and checks every render:
-// 96px margins, no overlaps, nothing under 26px, fonts loaded.
+// 96px margins, no overlaps, nothing under 26px, fonts loaded, and the Greecon G staying small.
 //   node tools/make-greecon-post.mjs
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -32,7 +32,7 @@ for (const f of ['portrait', 'square']) {
         if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) sizes.push([parseFloat(getComputedStyle(el).fontSize), !!el.closest('.lockup'), el.textContent.trim().slice(0, 20)]);
       }
       const items = all.filter((el) => el.matches('h1, p, .url, .lockup span, .g') && !el.hasAttribute('data-bleed') || el.matches('.g'));
-      const texts = all.filter((el) => el.matches('h1, p, .url, .lockup span'));
+      const texts = all.filter((el) => el.matches('h1, p, .url, .lockup span, .sign span, .sign .g'));
       for (let i = 0; i < texts.length; i++) {
         for (let j = i + 1; j < texts.length; j++) {
           if (texts[i].contains(texts[j]) || texts[j].contains(texts[i])) continue;
@@ -44,6 +44,8 @@ for (const f of ['portrait', 'square']) {
           if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) problems.push(`the G runs into "${texts[i].textContent.trim().slice(0, 16)}"`);
         }
       }
+      const g = [...document.querySelectorAll('.sign .g')].find((e) => e.getClientRects().length);
+      if (g && g.getBoundingClientRect().height > 100) problems.push(`the Greecon G is ${Math.round(g.getBoundingClientRect().height)}px tall: logos must stay small`);
       return { problems, small: sizes.filter(([fs, logo]) => fs < (logo ? 22 : 26)), smallest: Math.min(...sizes.filter((x) => !x[1]).map((x) => x[0])), fonts: [...document.fonts].map((x) => `${x.family}:${x.status}`).join(' ') };
     });
     const out = join(dir, `greecon-post-${v}-${w}x${h}.png`);

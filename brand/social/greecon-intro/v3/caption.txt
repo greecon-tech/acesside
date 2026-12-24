@@ -1,7 +1,7 @@
-The world runs on its natural resources. Greecon is being built to help the world manage them.
+Ace’s Side is working on a new initiative: Greecon.
 
-One unified technology for natural resources operations, built on IoT and SCADA technologies: real-time monitoring, automation and data-driven insight.
+Greecon has one aim: that the world manages its natural resources. It is in development. It uses technology to connect the operations behind energy, water, agriculture and other natural resources in one place.
 
-Greecon is an Ace’s Side initiative. It is in development, and we will share more as it takes shape.
+We will share more when there is more to share.
 
-#greecon #acesside #naturalresources #IoT #SCADA
+#greecon #acesside #naturalresources
