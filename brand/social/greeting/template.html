@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ace’s Side holiday greeting: Instagram Story</title>
+<style>
+/* The holiday greeting for Instagram Stories: 1080x1920 (9:16), three scenes one after another, never on screen together.
+     1. the greeting: HAPPY HOLIDAYS, a short Beacon rule, the year, one plain line;
+     2. the initiatives: the mark and name of each, one by one, each mark in ONE ink colour (Bone on Night);
+     3. the Ace's Side logo (the Brand Book's own lockup: Emblem beside the name), held to the end.
+   Brand Book typography: display text in Michroma, capitals, letter-spacing +12%; message text in Inter Regular; two typefaces only.
+   Beacon (the one accent) is only the small rule. The name "Ace's Side" is not repeated in text: the logo carries it.
+   STORY SAFE ZONE: Instagram covers the top ~250px (profile and progress bar) and the bottom ~340px (reply bar), so every
+   scene sits in the band between y 250 and y 1580, and 96px from the sides.
+   Time is driven by window.setT(seconds): the renderer steps it frame by frame, so the video is exactly reproducible. */
+@font-face{font-family:Michroma;src:url(../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
+@font-face{font-family:Inter;src:url(../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+.light{--bg:#F7F1E8;--ink:#050505;--beacon:#E8B04A}
+.night{--bg:#050505;--ink:#F7F1E8;--beacon:#E8B04A}
+.primary{--bg:#444444;--ink:#F7F1E8;--beacon:#E8B04A}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;left:96px;right:96px;top:250px;height:1330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.a{opacity:0}   /* every animated piece starts invisible; setT() drives it */
+
+/* scene 1: the greeting */
+h1{padding-left:.12em;font:400 100px/1.2 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none;white-space:nowrap}
+.rule{display:block;width:112px;height:4px;background:var(--beacon);margin-top:56px;transform-origin:center}
+.year{margin-top:48px;padding-left:.12em;font:400 52px/1 Michroma;letter-spacing:.12em}
+.line{margin-top:56px;max-width:760px;font:400 38px/1.4 Inter;text-wrap:balance}
+
+/* scene 2: the initiatives */
+.label{padding-left:.12em;font:400 30px/1.3 Michroma;letter-spacing:.12em;text-transform:uppercase;margin-bottom:88px}
+.item{display:flex;flex-direction:column;align-items:center;margin-top:0}
+.item + .item{margin-top:72px}
+.item .slot{display:flex;align-items:center;justify-content:center;height:172px}
+.item img{display:block;width:auto}
+.light .item img{filter:url(#mono-light)} .night .item img{filter:url(#mono-night)} .primary .item img{filter:url(#mono-primary)}
+.item .name{margin-top:36px;padding-left:.12em;font:400 40px/1 Michroma;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+
+/* scene 3: the logo (proportions of the approved export: gap .2467 x Emblem height, name .3067 x Emblem height) */
+.logo{--e:190px;display:flex;align-items:center;gap:calc(var(--e) * .2467)}
+.logo svg{height:var(--e);width:auto;display:block;flex:none;fill:var(--ink)}
+.logo span{font:400 calc(var(--e) * .3067)/1 Michroma;letter-spacing:.12em;margin-right:-.12em;white-space:nowrap;position:relative;top:1px}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="mono-light" color-interpolation-filters="sRGB"><feFlood flood-color="#050505"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="mono-night" color-interpolation-filters="sRGB"><feFlood flood-color="#F7F1E8"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="mono-primary" color-interpolation-filters="sRGB"><feFlood flood-color="#A8A59F"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</svg>
+<section class="stage">
+  <div class="scene s1">
+    <h1 class="a"></h1>
+    <i class="rule a"></i>
+    <p class="year a"></p>
+    <p class="line a"></p>
+  </div>
+  <div class="scene s2">
+    <p class="label a"></p>
+    <div class="items"></div>
+  </div>
+  <div class="scene s3">
+    <div class="logo a">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="244 181 536 656" role="img" aria-label=""><path fill-rule="evenodd"/></svg>
+      <span>ACE’S SIDE</span>
+    </div>
+  </div>
+</section>
+<script>
+  // The renderer sets window.GREETING before this runs.
+  const q = new URLSearchParams(location.search);
+  document.body.className = q.get('v') || 'night';
+  const d = window.GREETING;
+  const $ = (s, r = document) => r.querySelector(s);
+
+  // ---- words ----
+  const h1 = $('h1');
+  d.title.forEach((w, i) => { if (i) h1.append(document.createElement('br')); h1.append(w); });
+  $('.year').textContent = d.year;
+  $('.line').textContent = d.line;
+  $('.label').textContent = d.label;
+  $('.logo path').setAttribute('d', d.emblemPath);
+  const items = d.initiatives.map((i) => {
+    const li = document.createElement('div'); li.className = 'item a';
+    li.innerHTML = '<div class="slot"><img alt=""></div><p class="name"></p>';
+    $('img', li).src = i.mark; $('img', li).style.height = i.height + 'px';
+    $('.name', li).textContent = i.name;
+    $('.items').append(li);
+    return li;
+  });
+
+  // ---- timeline (seconds). Scenes follow each other with a short gap: never two on screen together. ----
+  const T = d.timeline;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  // each piece: [element, appears at, takes, rises from (px), scene it belongs to]
+  const pieces = [
+    [$('h1'), T.s1.title, .9, 28, 's1'], [$('.rule'), T.s1.rule, .7, 0, 's1'], [$('.year'), T.s1.year, .8, 20, 's1'], [$('.line'), T.s1.line, .9, 16, 's1'],
+    [$('.label'), T.s2.label, .6, 14, 's2'], ...items.map((el, i) => [el, T.s2.first + i * T.s2.step, .65, 26, 's2']),
+    [$('.logo'), T.s3.logo, 1.0, 22, 's3'],
+  ];
+  const scenes = { s1: [T.s1.out, .6], s2: [T.s2.out, .6], s3: null };
+  window.setT = (t) => {
+    for (const [el, at, dur, rise, sc] of pieces) {
+      let o = outCubic(clamp((t - at) / dur));
+      if (scenes[sc]) o *= 1 - inOut(clamp((t - scenes[sc][0]) / scenes[sc][1]));
+      el.style.opacity = o.toFixed(4);
+      const ty = (1 - outCubic(clamp((t - at) / dur))) * rise;
+      el.style.transform = el === $('.rule') ? `scaleX(${outCubic(clamp((t - at) / dur)).toFixed(4)})` : `translateY(${ty.toFixed(2)}px)`;
+    }
+  };
+  window.setT(0);
+  window.__ready = Promise.all([document.fonts.ready, ...items.map((li) => { const im = $('img', li); return im.complete ? 1 : new Promise((r) => (im.onload = r)); })]);
+</script>
+</body>
+</html>
