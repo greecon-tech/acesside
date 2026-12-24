@@ -1,5 +1,5 @@
 {
-  "_how_to_add": "Add one object to 'initiatives'. It appears on the home page and at /initiatives/. If it has an 'aim' it also gets its own page at acesside.com/<slug> and a social post (run: node tools/make-initiative-posts.mjs). 'mark' is an optional logo PNG in brand/social/initiatives/marks/. Say only what is true today.",
+  "_how_to_add": "Add one object to 'initiatives'. It appears on the home page and at /initiatives/. If it has an 'aim' it also gets its own page at acesside.com/initiatives/<slug> and a social post (run: node tools/make-initiative-posts.mjs). 'mark' is an optional logo PNG in brand/social/initiatives/marks/. Say only what is true today.",
   "initiatives": [
     {
       "slug": "presence-os",

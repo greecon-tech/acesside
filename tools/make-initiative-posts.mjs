@@ -24,7 +24,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 // ---- the standard words ------------------------------------------------------------------------------------------
 const bodyText = (i) => [statusSentence(i), i.about].filter(Boolean).join(' ');
-const caption = (i) => `${i.name} is an initiative with one aim: ${i.aim}.\n\n${bodyText(i)}\n\nMore at acesside.com/${i.slug}\n\n${(i.hashtags || []).map((h) => '#' + h).join(' ')}\n`;
+const caption = (i) => `${i.name} is an initiative with one aim: ${i.aim}.\n\n${bodyText(i)}\n\nMore at acesside.com/initiatives/${i.slug}\n\n${(i.hashtags || []).map((h) => '#' + h).join(' ')}\n`;
 const alt = (i) => `Initiatives: ${i.name}. ${lede(i)} ${bodyText(i)} Logos of Ace's Side${i.mark ? ` and ${i.name}` : ''}.`;
 
 const browser = await chromium.launch();

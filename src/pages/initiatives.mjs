@@ -2,8 +2,8 @@ import { esc, btn, pageHero } from '../layout.mjs';
 import { initiatives, initiativeCard } from '../initiatives.mjs';
 import { initiativesNote } from '../content.mjs';
 
-// /initiatives/ lists every initiative. Each initiative with an aim also gets its own page at the top level
-// (acesside.com/greecon), built from the same data and in the same standard format.
+// /initiatives/ lists every initiative. Each initiative with an aim also gets its own page under it
+// (acesside.com/initiatives/greecon), built from the same data and in the same standard format.
 const index = {
   path: '/initiatives/',
   title: 'Initiatives',
@@ -23,7 +23,7 @@ ${initiatives.map(initiativeCard).join('\n')}
 };
 
 const pages = initiatives.filter((i) => i.hasPage).map((i) => ({
-  path: `/${i.slug}/`,
+  path: `/initiatives/${i.slug}/`,
   title: i.name,
   description: `${i.name}: ${i.lede}`.slice(0, 160),
   body: ({ assets }) => {

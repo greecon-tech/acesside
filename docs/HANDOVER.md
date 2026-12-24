@@ -62,14 +62,14 @@ Each is one line in `src/content.mjs`:
 
 **Purpose, in public words:** "Building Presence is why Ace's Side exists." It opens the Presence section on the home page, whose label is now "Why we exist". Stated this way it is the founders' purpose in the coded form they use publicly.
 
-**Initiatives.** Each initiative is one entry in **`src/initiatives.json`**, the single source for the website and the social posts. It shows on the home page ("Our initiatives"), on the list at **`/initiatives/`** (the menu's first link), and, if it has an `aim`, on **its own page at the top level: `acesside.com/greecon`**. Two exist today:
+**Initiatives.** Each initiative is one entry in **`src/initiatives.json`**, the single source for the website and the social posts. It shows on the home page ("Our initiatives"), on the list at **`/initiatives/`** (the menu's first link), and, if it has an `aim`, on **its own page under it: `acesside.com/initiatives/greecon`**. Two exist today:
 
 | Initiative | Page | Social post |
 | --- | --- | --- |
 | **Presence OS** (main, "In progress") | listed only (no page yet: it has no stated aim) | no |
-| **Greecon** ("In development") | `acesside.com/greecon` | yes, in the standard format |
+| **Greecon** ("In development") | `acesside.com/initiatives/greecon` | yes, in the standard format |
 
-**Why `acesside.com/greecon` and not `/initiatives/greecon`.** Short, memorable and it fits in a caption. The one weakness of top-level names is collisions, so `src/initiatives.mjs` refuses to build if a slug is a reserved word or already a page (legal, contact, doctrine, divisions and so on), is used twice, or is not a clean web address. Tested with bad entries.
+**Why `/initiatives/greecon`.** The founders chose this over the shorter `/greecon`. It groups every initiative under one section, and because they all live under `/initiatives/`, a new slug can never collide with another page (legal, contact and so on). The build still refuses a slug that is duplicated or not a clean web address. Nothing is published at `/greecon`; no link to it has ever been shared.
 
 **To add one:** add an object to `src/initiatives.json`, run `node tools/make-initiative-posts.mjs` (makes the posts, caption, alt text and the web-sized mark), then `node build.mjs`. See `brand/social/initiatives/README.md`. Greecon's page deliberately says no more than its aim, its stage and what it uses. Presence OS stays coded: no page until the founders give it an aim in public words. The word "initiative" is used freely on the site. The Brand Book's INITIATIVE descriptor under the logo is still not in the lockup; say the word and I will add it.
 

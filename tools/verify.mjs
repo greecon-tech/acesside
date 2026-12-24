@@ -126,9 +126,9 @@ for (const gone of ['doctrine', 'contact', 'thanks', '.well-known']) ok(!existsS
   const data = JSON.parse(readFileSync(join(root, 'src/initiatives.json'), 'utf8')).initiatives;
   const sitemap = existsSync(join(pub, 'sitemap.xml')) ? readFileSync(join(pub, 'sitemap.xml'), 'utf8') : '';
   for (const i of data.filter((x) => x.aim)) {
-    ok(`/${i.slug}/` in html, 'initiatives', `/${i.slug}/ was not published`);
-    ok(sitemap.includes(`/${i.slug}/`) || /<meta name="robots" content="noindex/.test(html['/'] || ''), 'initiatives', `/${i.slug}/ is missing from the sitemap`);
-    ok(new RegExp(`<h1[^>]*>${i.name}</h1>`).test(html[`/${i.slug}/`] || ''), 'initiatives', `/${i.slug}/ headline must be the initiative name`);
+    ok(`/initiatives/${i.slug}/` in html, 'initiatives', `/initiatives/${i.slug}/ was not published`);
+    ok(sitemap.includes(`/initiatives/${i.slug}/`) || /<meta name="robots" content="noindex/.test(html['/'] || ''), 'initiatives', `/initiatives/${i.slug}/ is missing from the sitemap`);
+    ok(new RegExp(`<h1[^>]*>${i.name}</h1>`).test(html[`/initiatives/${i.slug}/`] || ''), 'initiatives', `/initiatives/${i.slug}/ headline must be the initiative name`);
   }
   ok('/initiatives/' in html, 'initiatives', '/initiatives/ was not published');
 }
