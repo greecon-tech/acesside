@@ -54,14 +54,28 @@ write(cssUrl.slice(1), css);
 for (const f of readdirSync(join(root, 'src/assets/static'))) copyFileSync(join(root, 'src/assets/static', f), join(out, f));
 
 // 3. Pages.
-const ctx = { config, indexing, emblem: loadEmblem(root), assets: { css: cssUrl, fonts } };
+// Initiative marks (web-sized copies made by tools/make-initiative-posts.mjs): hashed, with their pixel size so pages reserve space.
+const marks = {};
+const marksDir = join(root, 'src/assets/marks');
+if (existsSync(marksDir)) {
+  for (const f of readdirSync(marksDir).filter((n) => n.endsWith('.png'))) {
+    const buf = readFileSync(join(marksDir, f));
+    const url = `/assets/marks/${f.replace(/\.png$/, '')}.${hash(buf)}.png`;
+    write(url.slice(1), buf);
+    marks[f] = { url, width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };   // PNG header: IHDR width, height
+  }
+}
+const ctx = { config, indexing, emblem: loadEmblem(root), assets: { css: cssUrl, fonts, marks } };
 const pages = [];
 for (const f of readdirSync(join(root, 'src/pages')).filter((n) => n.endsWith('.mjs')).sort()) {
   const mod = (await import(pathToFileURL(join(root, 'src/pages', f)).href)).default;
   pages.push(...(Array.isArray(mod) ? mod : [mod]));
 }
 const problems = [];
+const paths = new Set();
 for (const p of pages) {
+  if (paths.has(p.path)) problems.push(`${p.path}: two pages share this address`);
+  paths.add(p.path);
   const body = p.body(ctx);
   const html = renderPage(ctx, { ...p, body, jsonld: typeof p.jsonld === 'function' ? p.jsonld(ctx) : p.jsonld });
   // A protected term must never reach a published page. Stops the deploy; never prints the term.

@@ -1,47 +1,60 @@
 #!/usr/bin/env node
-// Renders the STANDARD social post for every initiative in brand/social/initiatives/initiatives.json:
+// Renders the STANDARD social post for every initiative that has an aim in src/initiatives.json (the same data the
+// website builds its pages from):
 // three Ace's Side colour versions (light, night, primary) x two sizes (1080x1350, 1080x1080), plus a caption and
 // alt text, all from one template. Every render is checked against the format's rules.
 //
 //   node tools/make-initiative-posts.mjs            all initiatives
+// It also writes a web-sized copy of each mark to src/assets/marks/ for the website.
 //   node tools/make-initiative-posts.mjs greecon    one initiative
 //
-// Output: brand/social/initiatives/out/<slug>/
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+// Output: brand/social/initiatives/out/<slug>/ (posts, caption, alt text) and src/assets/marks/<mark> (website)
+import { writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { leaks } from './guard.mjs';
+import { initiatives, lede, statusSentence } from '../src/initiatives.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'brand/social/initiatives');
 const only = process.argv[2];
-const { initiatives } = JSON.parse(readFileSync(process.env.INITIATIVES_FILE || join(dir, 'initiatives.json'), 'utf8'));
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 // ---- the standard words ------------------------------------------------------------------------------------------
-const lede = (i) => `An initiative with one aim: ${i.aim}.`;
-const bodyText = (i) => [i.status, i.about].filter(Boolean).join(' ');
-const caption = (i) => `${i.name} is an initiative with one aim: ${i.aim}.\n\n${bodyText(i)}\n\nWe will share more when there is more to share.\n\n${(i.hashtags || []).map((h) => '#' + h).join(' ')}\n`;
+const bodyText = (i) => [statusSentence(i), i.about].filter(Boolean).join(' ');
+const caption = (i) => `${i.name} is an initiative with one aim: ${i.aim}.\n\n${bodyText(i)}\n\nMore at acesside.com/${i.slug}\n\n${(i.hashtags || []).map((h) => '#' + h).join(' ')}\n`;
 const alt = (i) => `Initiatives: ${i.name}. ${lede(i)} ${bodyText(i)} Logos of Ace's Side${i.mark ? ` and ${i.name}` : ''}.`;
 
 const browser = await chromium.launch();
 let failed = false;
-for (const ini of initiatives.filter((i) => !only || i.slug === only)) {
+for (const ini of initiatives.filter((i) => i.hasPage && (!only || i.slug === only))) {
   const out = join(dir, 'out', ini.slug);
   mkdirSync(out, { recursive: true });
   // Nothing confidential may reach a post (see tools/guard.mjs). The message never names the guarded terms.
-  const words = [ini.name, ini.aim, ini.status, ini.about, caption(ini), alt(ini)].join('\n');
+  const words = [ini.name, ini.aim, ini.stage, ini.about, caption(ini), alt(ini)].join('\n');
   if (leaks(words)) { console.log(`FAIL ${ini.slug}: contains a term the founders keep confidential (tools/guard.mjs). Nothing rendered.`); failed = true; continue; }
   writeFileSync(join(out, 'caption.txt'), caption(ini));
   writeFileSync(join(out, 'alt-text.txt'), alt(ini) + '\n');
+  if (ini.mark) {
+    const tmp = mkdtempSync(join(tmpdir(), 'acesside-mark-'));
+    const f = join(tmp, 'm.html');
+    writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}img{display:block;height:200px;width:auto}</style><img id="m" src="${pathToFileURL(join(dir, 'marks', ini.mark)).href}">`);
+    const mp = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: 600, height: 400 } });
+    await mp.goto(pathToFileURL(f).href);
+    await mp.evaluate(() => document.getElementById('m').decode());
+    mkdirSync(join(root, 'src/assets/marks'), { recursive: true });
+    await (await mp.$('#m')).screenshot({ path: join(root, 'src/assets/marks', ini.mark), omitBackground: true });
+    await mp.close(); rmSync(tmp, { recursive: true, force: true });
+  }
   console.log(`\n${ini.name}  (caption: first sentence ${caption(ini).split('\n')[0].length} characters)`);
 
   for (const f of ['portrait', 'square']) {
     const [w, h] = f === 'portrait' ? [1080, 1350] : [1080, 1080];
     for (const v of ['light', 'night', 'primary']) {
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-      await page.addInitScript((data) => { window.INITIATIVE = data; }, ini);
+      await page.addInitScript((data) => { window.INITIATIVE = data; }, { name: ini.name, aim: ini.aim, status: statusSentence(ini), about: ini.about, mark: ini.mark ? `marks/${ini.mark}` : null });
       await page.goto(pathToFileURL(join(dir, 'template.html')).href + `?v=${v}&f=${f}`);
       await page.evaluate(() => window.__ready);
       const r = await page.evaluate(({ v, expect }) => {

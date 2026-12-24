@@ -195,6 +195,16 @@ main:focus{outline:none}
 .initiative__status{display:flex;align-items:center;gap:.6rem;margin-top:.25rem;font-size:.9375rem;color:var(--stone)}
 .initiative__status::before{content:"";width:.55rem;height:.55rem;background:var(--bone);flex:none}
 .initiatives__more{margin-top:1.5rem;max-width:36rem;color:var(--stone)}
+/* initiatives on light bands, the list page, and an initiative's own page */
+.initiative__more{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.25rem;font-weight:600;justify-self:start}
+.band--bone .initiative{border-color:var(--void)}
+.band--bone .initiative__label,.band--bone .initiative__status,.band--bone .initiatives__more{color:var(--void)}
+.band--bone .initiative__status::before{background:var(--void)}
+.initiative-list{display:grid;gap:1.25rem;margin-top:2rem}
+.init-hero__grid{display:grid;gap:1.75rem;align-items:center}
+.init-hero .mark{order:-1;justify-self:start;height:4.5rem;width:auto;filter:url(#mono-bone)}
+.init-hero .initiative__status{margin-top:1.5rem;color:var(--stone)}
+@media (min-width:48rem){.init-hero__grid{grid-template-columns:minmax(0,1fr) auto;gap:3rem}.init-hero .mark{order:0;height:7rem}}
 /* division cards */
 .cards{display:grid;grid-template-columns:1fr;gap:1px;margin-top:2rem;background:var(--line-light);border:1px solid var(--line-light)}
 @media (min-width:36rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

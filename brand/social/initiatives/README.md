@@ -13,16 +13,19 @@ Every Ace's Side initiative gets the same social post. Only the words change; th
 Three Ace's Side colour versions (light, night, primary) x two sizes (1080x1350 for LinkedIn and Instagram, 1080x1080 square) = six images per initiative, plus a caption and alt text, in `out/<slug>/`.
 
 ## Adding an initiative
+The data is shared with the website: **`src/initiatives.json`** (not in this folder).
 1. Put its mark (any colour PNG, optional) in `marks/`.
-2. Add one entry to `initiatives.json`:
+2. Add one entry to `src/initiatives.json`:
    ```json
-   { "slug": "example", "name": "Example", "aim": "that ...", "status": "It is in development.",
-     "about": "It uses ...", "mark": "marks/example.png", "hashtags": ["example", "acesside"] }
+   { "slug": "example", "name": "Example", "stage": "In development", "aim": "that ...",
+     "about": "It uses ...", "mark": "example.png", "hashtags": ["example", "acesside"] }
    ```
-   `aim` finishes the sentence "An initiative with one aim: ...". Leave `mark` out for an initiative without a logo.
-3. Run `node tools/make-initiative-posts.mjs` (or `... example` for one).
+   `aim` finishes "An initiative with one aim: ..."; the stage becomes "It is in development."; leave `mark` out for an initiative without a logo. An entry with only a `summary` (no `aim`) is listed on the website but has no page or post.
+3. Run `node tools/make-initiative-posts.mjs` (or `... example` for one). It makes the posts, caption (with the link `acesside.com/example`), alt text, and a web-sized copy of the mark in `src/assets/marks/`. Then `node build.mjs` publishes the page at `acesside.com/example`.
 
 The renderer stops and says what is wrong if a post breaks the format (margins, overlaps, type, a mark in the wrong colour, the name repeated in the text) or if any text contains a term the founders keep confidential (`tools/guard.mjs`).
 
 ## Before posting
+**Deploy first.** The caption links to `acesside.com/<slug>`: do not post until the site is live at that address, or the link will not work.
+
 Say only what is true today. The wording "is in development" and "uses technology to connect..." describes intent: be ready to say which resources and how, if asked. The posts make no environmental-performance claim; do not add one (the EU has banned generic ones in consumer marketing since 27 September 2026) without its evidence beside it.

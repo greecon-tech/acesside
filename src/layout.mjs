@@ -41,6 +41,7 @@ const sprite = (e) => `<svg class="sprite" aria-hidden="true" focusable="false">
 </defs>
 <symbol id="emblem" viewBox="0 0 1024 1024"><use href="#p-spire"/><use href="#p-star"/><use href="#p-arc-l"/><use href="#p-arc-r"/></symbol>
 <symbol id="star" viewBox="240 597 544 244"><use href="#p-star"/></symbol>
+<filter id="mono-bone" color-interpolation-filters="sRGB"><feFlood flood-color="#F7F1E8"/><feComposite in2="SourceAlpha" operator="in"/></filter>
 </svg>`;
 
 // Medium weight, for 64 px and larger. Animated once, slowly: star, then spire, then the ring closes.
@@ -54,7 +55,7 @@ export const heroEmblem = () => `<svg class="hero-emblem" viewBox="0 0 1024 1024
 // ---- Navigation ----------------------------------------------------------------------------
 // No Doctrine page and no contact page: the Doctrine is not published, and the alliance reaches out.
 const NAV = [
-  ['/#initiatives', 'Initiatives'],
+  ['/initiatives/', 'Initiatives'],
   ['/divisions/', 'Divisions'],
   ['/call/', 'The Call'],
   ['/membership/', 'Membership'],

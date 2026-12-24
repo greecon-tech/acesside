@@ -115,13 +115,23 @@ ok(/^\/doctrine\s+\/\s+301/m.test(redirectsFile) && /^\/doctrine\/\*\s+\/\s+301/
 // documents. (tools/guard.mjs holds only hashes, so this file never names them. A hit prints the file, not the term.)
 for (const f of ['robots.txt', 'sitemap.xml', 'site.webmanifest']) ok(!leaks(existsSync(join(pub, f)) ? readFileSync(join(pub, f), 'utf8') : ''), f, 'contains a confidential term');
 for (const [u, h] of Object.entries(html)) ok(!leaks(h), u, 'contains a confidential term');
-const repoText = ['README.md', 'site.config.json', 'netlify.toml', 'src/content.mjs', ...readdirSync(join(root, 'src/pages')).map((n) => `src/pages/${n}`), ...readdirSync(join(root, 'docs')).map((n) => `docs/${n}`)];
+const repoText = ['README.md', 'site.config.json', 'netlify.toml', 'src/content.mjs', 'src/initiatives.json', 'src/initiatives.mjs', ...readdirSync(join(root, 'src/pages')).map((n) => `src/pages/${n}`), ...readdirSync(join(root, 'docs')).map((n) => `docs/${n}`)];
 for (const f of repoText) ok(!leaks(readFileSync(join(root, f), 'utf8')), f, 'contains a confidential term: remove it from the repository');
 for (const f of ['robots.txt', 'sitemap.xml', 'site.webmanifest']) {
   const body = existsSync(join(pub, f)) ? readFileSync(join(pub, f), 'utf8') : '';
   ok(!CONFIDENTIAL.test(body), f, `confidential term in ${f}: ${body.match(CONFIDENTIAL)?.[0]}`);
 }
 for (const gone of ['doctrine', 'contact', 'thanks', '.well-known']) ok(!existsSync(join(pub, gone)), 'site', `/${gone}/ must not be published`);
+{
+  const data = JSON.parse(readFileSync(join(root, 'src/initiatives.json'), 'utf8')).initiatives;
+  const sitemap = existsSync(join(pub, 'sitemap.xml')) ? readFileSync(join(pub, 'sitemap.xml'), 'utf8') : '';
+  for (const i of data.filter((x) => x.aim)) {
+    ok(`/${i.slug}/` in html, 'initiatives', `/${i.slug}/ was not published`);
+    ok(sitemap.includes(`/${i.slug}/`) || /<meta name="robots" content="noindex/.test(html['/'] || ''), 'initiatives', `/${i.slug}/ is missing from the sitemap`);
+    ok(new RegExp(`<h1[^>]*>${i.name}</h1>`).test(html[`/${i.slug}/`] || ''), 'initiatives', `/${i.slug}/ headline must be the initiative name`);
+  }
+  ok('/initiatives/' in html, 'initiatives', '/initiatives/ was not published');
+}
 const titles = Object.values(html).map((h) => h.match(/<title>([^<]*)/)[1]);
 ok(new Set(titles).size === titles.length, 'site', 'duplicate <title> values');
 
