@@ -6,7 +6,9 @@
       "name": "Presence OS",
       "main": true,
       "stage": "In progress",
-      "summary": "Presence OS is the ground everything else stands on. We are building it step by step: first in ourselves, then wherever we are called."
+      "aim": "that Presence is built step by step, first in ourselves and then wherever we are called",
+      "about": "Presence is full awareness, responsibility and empowerment, held at the same time. Presence OS is the ground everything else stands on.",
+      "hashtags": ["presenceos", "acesside"]
     },
     {
       "slug": "greecon",

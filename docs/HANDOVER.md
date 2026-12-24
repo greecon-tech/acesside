@@ -66,12 +66,12 @@ Each is one line in `src/content.mjs`:
 
 | Initiative | Page | Social post |
 | --- | --- | --- |
-| **Presence OS** (main, "In progress") | listed only (no page yet: it has no stated aim) | no |
+| **Presence OS** (main, "In progress") | `acesside.com/initiatives/presence-os` | yes, in the standard format (no logo yet) |
 | **Greecon** ("In development") | `acesside.com/initiatives/greecon` | yes, in the standard format |
 
 **Why `/initiatives/greecon`.** The founders chose this over the shorter `/greecon`. It groups every initiative under one section, and because they all live under `/initiatives/`, a new slug can never collide with another page (legal, contact and so on). The build still refuses a slug that is duplicated or not a clean web address. Nothing is published at `/greecon`; no link to it has ever been shared.
 
-**To add one:** add an object to `src/initiatives.json`, run `node tools/make-initiative-posts.mjs` (makes the posts, caption, alt text and the web-sized mark), then `node build.mjs`. See `brand/social/initiatives/README.md`. Greecon's page deliberately says no more than its aim, its stage and what it uses. Presence OS stays coded: no page until the founders give it an aim in public words. The word "initiative" is used freely on the site. The Brand Book's INITIATIVE descriptor under the logo is still not in the lockup; say the word and I will add it.
+**To add one:** add an object to `src/initiatives.json`, run `node tools/make-initiative-posts.mjs` (makes the posts, caption, alt text and the web-sized mark), then `node build.mjs`. See `brand/social/initiatives/README.md`. Greecon's page deliberately says no more than its aim, its stage and what it uses. Presence OS's page is built only from wording already public on the site ("Building Presence is why Ace’s Side exists", "full awareness, responsibility and empowerment, held at the same time", "the ground everything else stands on", "first in ourselves, then wherever we are called"): no new claim and nothing about what it technically is, so it stays coded. It has no logo yet: the post and page work without one. If the founders want more said about it, that is a decision for them; edit `aim` and `about` in `src/initiatives.json`. The word "initiative" is used freely on the site. The Brand Book's INITIATIVE descriptor under the logo is still not in the lockup; say the word and I will add it.
 
 **What "Presence OS" tells the public.** Until now the site called Presence only a principle. The name "Presence OS" tells readers it is also something being built, in the sense of a base layer. That is the founders' choice. The private name stays out of the site, the code, the documents and the commit messages (next section).
 
