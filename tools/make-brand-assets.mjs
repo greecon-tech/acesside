@@ -126,6 +126,27 @@ mkdirSync(join(root, 'brand/exports'), { recursive: true });
 await shot(page, wrapSvg(mark(COLOR.void), 2048), join(root, 'brand/exports/aces-side-emblem-black.png'), 2048, 2048, { transparent: true });
 console.log('wrote brand/exports/aces-side-emblem-black.png');
 
+// Black (Void) logo lockup on a transparent ground: the Emblem beside the name, for light backgrounds.
+// Emblem cropped to its own bounds (x 244-780, y 181-837 on the 1024 grid); name set in the display face.
+{
+  const emblem = mark(COLOR.void);
+  const html = `<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(${fontDir}michroma-400.woff2) format('woff2')}
+html,body{margin:0;background:transparent}
+.l{display:inline-flex;align-items:center;gap:74px;padding:60px;color:${COLOR.void}}
+.l svg{height:300px;width:auto;display:block;flex:none}
+.l span{font:400 92px/1 M;letter-spacing:.12em;margin-right:-.12em;white-space:nowrap;position:relative;top:2px}
+</style><div class="l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="244 181 536 656">${emblem}</svg><span>ACE\u2019S SIDE</span></div>`;
+  const lp = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1800, height: 600 } });
+  const lf = join(work, 'lockup.html');
+  writeFileSync(lf, html);
+  await lp.goto(pathToFileURL(lf).href);
+  await lp.evaluate(() => document.fonts.ready);
+  await lp.locator('.l').screenshot({ path: join(root, 'brand/exports/aces-side-logo-black.png'), omitBackground: true });
+  await lp.close();
+  console.log('wrote brand/exports/aces-side-logo-black.png');
+}
+
 await browser.close();
 rmSync(work, { recursive: true, force: true });
 for (const f of ['favicon.ico', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'og-image.png']) {
