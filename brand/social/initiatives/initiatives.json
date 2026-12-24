@@ -1,0 +1,14 @@
+{
+  "_how_to_add": "Add one object to 'initiatives' and run: node tools/make-initiative-posts.mjs. Every initiative gets the same format. 'mark' is optional (any colour PNG; it is always drawn in the ink colour of the version).",
+  "initiatives": [
+    {
+      "slug": "greecon",
+      "name": "Greecon",
+      "aim": "that the world manages its natural resources",
+      "status": "It is in development.",
+      "about": "It uses technology to connect the operations behind energy, water, agriculture and other natural resources in one place.",
+      "mark": "marks/greecon.png",
+      "hashtags": ["greecon", "acesside", "naturalresources"]
+    }
+  ]
+}
