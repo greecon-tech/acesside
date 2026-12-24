@@ -6,7 +6,7 @@
 /* A post with only the word INITIATIVE, in the lettering the founders supplied (source.jpg), nothing else on the picture.
    The word is drawn from its own shape in ONE flat colour per version, so it is exact on every ground.
    Three colour versions (?v=light|night|primary), two sizes (?f=portrait 1080x1350 | square 1080x1080).
-   The word is 872px wide (81% of the picture, as in the supplied image) and sits in the middle. */
+   The word's width is one setting (WORD_WIDTH in tools/make-wordmark-post.mjs, passed here as ?w=) and it sits in the middle. */
 *{box-sizing:border-box;margin:0;padding:0}
 .light{--bg:#F7F1E8;--filter:url(#ink-light)}      /* Void on Bone */
 .night{--bg:#050505;--filter:url(#ink-night)}      /* Bone on Void */
@@ -14,7 +14,7 @@
 html,body{background:var(--bg)}
 .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
 .square .slide{height:1080px}
-.word{display:block;width:872px;height:auto;filter:var(--filter)}
+.word{display:block;width:var(--w,540px);height:auto;filter:var(--filter)}
 </style>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,6 +26,7 @@ html,body{background:var(--bg)}
 <script>
   const q = new URLSearchParams(location.search);
   document.body.className = (q.get('v') || 'light') + ' ' + (q.get('f') || 'portrait');
+  if (q.get('w')) document.documentElement.style.setProperty('--w', q.get('w') + 'px');
   const img = document.querySelector('.word');
   window.__ready = img.decode();
 </script>

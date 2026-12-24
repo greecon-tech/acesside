@@ -3,7 +3,7 @@
 A post that holds only the word INITIATIVE, in the lettering the founders supplied (`source.jpg`), in the middle of the picture. No logo, no label, no caption text on the image.
 
 - **Versions:** Light (Void on Bone), Night (Bone on Void), Primary (Bone on Charcoal); 1080x1350 for LinkedIn and Instagram, 1080x1080 square. Six images and an alt text in `out/`.
-- **How it is made:** the word is taken from the supplied image, cleaned to its own shape (`initiative-wordmark.png`, transparent) and drawn in one flat colour per version, so it is exact on every ground. It is 872px wide, which is smaller than its 946px source, so it stays sharp.
+- **How it is made:** the word is taken from the supplied image, cleaned to its own shape (`initiative-wordmark.png`, transparent) and drawn in one flat colour per version, so it is exact on every ground. It is 540px wide (half the picture) so it has air around it in a feed (at 872px, 81% of the width, it felt heavy); that is below its 946px source, so it stays sharp. The width is one setting, `WORD_WIDTH` in the tool: try `WORD_WIDTH=640 node tools/make-wordmark-post.mjs` for larger.
 - **Regenerate:** `node tools/make-wordmark-post.mjs`. It stops if anything else is on the picture, if the word is off-centre, inside the 96px margin, enlarged past its source, or not in its version's single colour.
 
 ## Limits to know
