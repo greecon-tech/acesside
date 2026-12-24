@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>INITIATIVE: the word and nothing else</title>
+<style>
+/* A post with only the word INITIATIVE, in the lettering the founders supplied (source.jpg), nothing else on the picture.
+   The word is drawn from its own shape in ONE flat colour per version, so it is exact on every ground.
+   Three colour versions (?v=light|night|primary), two sizes (?f=portrait 1080x1350 | square 1080x1080).
+   The word is 872px wide (81% of the picture, as in the supplied image) and sits in the middle. */
+*{box-sizing:border-box;margin:0;padding:0}
+.light{--bg:#F7F1E8;--filter:url(#ink-light)}      /* Void on Bone */
+.night{--bg:#050505;--filter:url(#ink-night)}      /* Bone on Void */
+.primary{--bg:#444444;--filter:url(#ink-primary)}  /* Bone on Charcoal */
+html,body{background:var(--bg)}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.square .slide{height:1080px}
+.word{display:block;width:872px;height:auto;filter:var(--filter)}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink-light" color-interpolation-filters="sRGB"><feFlood flood-color="#050505"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="ink-night" color-interpolation-filters="sRGB"><feFlood flood-color="#F7F1E8"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="ink-primary" color-interpolation-filters="sRGB"><feFlood flood-color="#F7F1E8"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+</svg>
+<section class="slide"><img class="word" src="initiative-wordmark.png" alt="INITIATIVE"></section>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.body.className = (q.get('v') || 'light') + ' ' + (q.get('f') || 'portrait');
+  const img = document.querySelector('.word');
+  window.__ready = img.decode();
+</script>
+</body>
+</html>

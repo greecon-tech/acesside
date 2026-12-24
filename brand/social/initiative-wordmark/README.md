@@ -1,0 +1,12 @@
+# INITIATIVE: the word, and nothing else
+
+A post that holds only the word INITIATIVE, in the lettering the founders supplied (`source.jpg`), in the middle of the picture. No logo, no label, no caption text on the image.
+
+- **Versions:** Light (Void on Bone), Night (Bone on Void), Primary (Bone on Charcoal); 1080x1350 for LinkedIn and Instagram, 1080x1080 square. Six images and an alt text in `out/`.
+- **How it is made:** the word is taken from the supplied image, cleaned to its own shape (`initiative-wordmark.png`, transparent) and drawn in one flat colour per version, so it is exact on every ground. It is 872px wide, which is smaller than its 946px source, so it stays sharp.
+- **Regenerate:** `node tools/make-wordmark-post.mjs`. It stops if anything else is on the picture, if the word is off-centre, inside the 96px margin, enlarged past its source, or not in its version's single colour.
+
+## Limits to know
+- This lettering is **not** one of the Brand Book's two typefaces (Michroma and Inter). It is used here only as a picture of this one word. It is **not a font we have**: no other word can be set in it. For another word, send the font file (or its name) and the word can be made properly.
+- Primary uses Bone, not Stone, for the word: it is text, and Bone reads much more clearly on Charcoal (Stone is the Brand Book's colour for the Emblem on Primary).
+- There is no caption file on purpose: the post is the word alone. Write one when it is scheduled.
