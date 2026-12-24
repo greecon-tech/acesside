@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ace’s Side introduction post</title>
+<style>
+/* The introduction post: the Ace's Side logo in the middle, one paragraph under it.
+   - The logo is the Brand Book's own lockup (Emblem beside the name), proportions copied from the approved logo export
+     (tools/make-brand-assets.mjs): gap = 0.247 x Emblem height, name = 0.307 x Emblem height, Michroma, +12%.
+   - Centred as a block: logo, then the paragraph, the whole block in the middle of the picture.
+   - The name "Ace's Side" is not repeated in the paragraph: the logo carries it.
+   - Message text in Inter Regular; display text (the name in the logo) in Michroma; two typefaces. 96px margin.
+   Three approved colour versions (?v=light|night|primary), two sizes (?f=portrait 1080x1350 | square 1080x1080). */
+@font-face{font-family:Michroma;src:url(../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
+@font-face{font-family:Inter;src:url(../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+.light{--bg:#F7F1E8;--ink:#050505;--emblem:#050505}     /* Light: Void on Bone */
+.night{--bg:#050505;--ink:#F7F1E8;--emblem:#F7F1E8}     /* Night: Bone on Void */
+.primary{--bg:#444444;--ink:#F7F1E8;--emblem:#A8A59F}   /* Primary: Stone Emblem on Charcoal, Bone text */
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);padding:96px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.square .slide{height:1080px}
+.logo{--e:130px;display:flex;align-items:center;gap:calc(var(--e) * .2467)}
+.logo svg{height:var(--e);width:auto;display:block;flex:none;fill:var(--emblem)}
+.logo span{font:400 calc(var(--e) * .3067)/1 Michroma;letter-spacing:.12em;margin-right:-.12em;white-space:nowrap;position:relative;top:1px}
+p.intro{margin-top:84px;max-width:800px;font:400 44px/1.42 Inter;text-wrap:balance}
+.square p.intro{margin-top:64px;font-size:42px}
+</style>
+<body>
+<section class="slide">
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="244 181 536 656" role="img" aria-label=""><path fill-rule="evenodd"/></svg>
+    <span>ACE’S SIDE</span>
+  </div>
+  <p class="intro"></p>
+</section>
+<script>
+  // The renderer sets window.INTRO = { paragraph, emblemPath } before this runs.
+  const q = new URLSearchParams(location.search);
+  document.body.className = (q.get('v') || 'light') + ' ' + (q.get('f') || 'portrait');
+  const d = window.INTRO || { paragraph: 'A leadership alliance.', emblemPath: '' };
+  document.querySelector('.logo path').setAttribute('d', d.emblemPath);
+  document.querySelector('p.intro').textContent = d.paragraph;
+  window.__ready = document.fonts.ready;
+</script>
+</body>
+</html>
