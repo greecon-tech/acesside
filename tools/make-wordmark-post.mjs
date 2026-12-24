@@ -6,10 +6,11 @@
 //
 // Source: brand/social/initiative-wordmark/ (source.jpg is the supplied image, initiative-wordmark.png its clean shape).
 // Output: brand/social/initiative-wordmark/out/
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
+import { leaks } from './guard.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'brand/social/initiative-wordmark');
@@ -19,6 +20,24 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const WORD_WIDTH = Number(process.env.WORD_WIDTH) || 540;
 const OUT = process.env.WORD_OUT ? resolve(process.env.WORD_OUT) : out;
 mkdirSync(OUT, { recursive: true });
+// The caption is written by hand in caption.txt and checked here before it is copied to the output.
+// Same banned words as the website's verifier (tools/verify.mjs).
+const BANNED = /\b(avengers?|marvel|assemble|armies|army|soldiers?|troops?|empire|conquest|dominion|save the world|heroes|super-?heroes?|superpowers?|mightiest|destiny|awakened|the chosen|chosen (one|ones|few|people))\b/i;
+const caption = readFileSync(join(dir, 'caption.txt'), 'utf8');
+{
+  const bad = [];
+  if (leaks(caption)) bad.push('contains a term the founders keep confidential (tools/guard.mjs)');
+  if (BANNED.test(caption)) bad.push(`banned word: ${caption.match(BANNED)[0]}`);
+  if (/timeless/i.test(caption)) bad.push('"Timeless" is out: the founders ruled it unprofessional');
+  const first = caption.split('\n')[0];
+  if (first.length > 140) bad.push(`first line is ${first.length} characters: LinkedIn cuts a post at about 140 on a phone`);
+  const tags = caption.match(/#\w+/g) || [];
+  if (tags.length > 5) bad.push(`${tags.length} hashtags: keep it to 5 or fewer`);
+  if (!/acesside\.com\//.test(caption)) bad.push('no link to acesside.com');
+  if (bad.length) { console.log('FAIL caption.txt:\n  - ' + bad.join('\n  - ')); process.exit(1); }
+  console.log(`caption ok: first line ${first.length} characters, ${tags.length} hashtags`);
+}
+writeFileSync(join(OUT, 'caption.txt'), caption);
 writeFileSync(join(OUT, 'alt-text.txt'), 'The word INITIATIVE in capital letters, centred, and nothing else.\n');
 
 const browser = await chromium.launch();

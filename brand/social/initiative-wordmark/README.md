@@ -9,4 +9,4 @@ A post that holds only the word INITIATIVE, in the lettering the founders suppli
 ## Limits to know
 - This lettering is **not** one of the Brand Book's two typefaces (Michroma and Inter). It is used here only as a picture of this one word. It is **not a font we have**: no other word can be set in it. For another word, send the font file (or its name) and the word can be made properly.
 - Primary uses Bone, not Stone, for the word: it is text, and Bone reads much more clearly on Charcoal (Stone is the Brand Book's colour for the Emblem on Primary).
-- There is no caption file on purpose: the post is the word alone. Write one when it is scheduled.
+- **Caption:** `caption.txt` is the text that goes with the post (the picture itself holds only the word). Edit it there; the tool checks it (confidential terms, banned words, first line under 140 characters, at most 5 hashtags, a link) and copies it to `out/caption.txt`. It links to `acesside.com/initiatives`: post only once the site is live there.
