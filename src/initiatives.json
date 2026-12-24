@@ -1,11 +1,12 @@
 {
-  "_how_to_add": "Add one object to 'initiatives'. It appears on the home page and at /initiatives/. If it has an 'aim' it also gets its own page at acesside.com/initiatives/<slug> and a social post (run: node tools/make-initiative-posts.mjs). 'mark' is an optional logo PNG in brand/social/initiatives/marks/. Say only what is true today.",
+  "_how_to_add": "Add one object to 'initiatives'. It appears on the home page and at /initiatives/. If it has an 'aim' it also gets its own page at acesside.com/initiatives/<slug> and a social post (run: node tools/make-initiative-posts.mjs). 'mark' is an optional logo PNG in brand/social/initiatives/marks/; 'markScale' (0.6 to 1, default 1) sizes it so it carries the same visual weight as the others (a solid circle is drawn smaller than a tall letter). Say only what is true today.",
   "initiatives": [
     {
       "slug": "presence-os",
       "name": "Presence OS",
       "main": true,
       "stage": "In progress",
+      "mark": "presence-os.png",
       "aim": "that Presence is built step by step, first in ourselves and then wherever we are called",
       "about": "Presence is full awareness, responsibility and empowerment, held at the same time. Presence OS is the ground everything else stands on.",
       "hashtags": ["presenceos", "acesside"]

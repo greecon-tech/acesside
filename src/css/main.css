@@ -202,9 +202,10 @@ main:focus{outline:none}
 .band--bone .initiative__status::before{background:var(--void)}
 .initiative-list{display:grid;gap:1.25rem;margin-top:2rem}
 .init-hero__grid{display:grid;gap:1.75rem;align-items:center}
-.init-hero .mark{order:-1;justify-self:start;height:4.5rem;width:auto;filter:url(#mono-bone)}
+.init-hero .mark{order:-1;justify-self:start;height:calc(4.5rem * var(--s,1));width:auto;filter:url(#mono-bone)}
+.mark--s90{--s:.9}.mark--s80{--s:.8}.mark--s75{--s:.75}.mark--s70{--s:.7}.mark--s60{--s:.6}
 .init-hero .initiative__status{margin-top:1.5rem;color:var(--stone)}
-@media (min-width:48rem){.init-hero__grid{grid-template-columns:minmax(0,1fr) auto;gap:3rem}.init-hero .mark{order:0;height:7rem}}
+@media (min-width:48rem){.init-hero__grid{grid-template-columns:minmax(0,1fr) auto;gap:3rem}.init-hero .mark{order:0;height:calc(7rem * var(--s,1))}}
 /* division cards */
 .cards{display:grid;grid-template-columns:1fr;gap:1px;margin-top:2rem;background:var(--line-light);border:1px solid var(--line-light)}
 @media (min-width:36rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

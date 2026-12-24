@@ -20,7 +20,7 @@ The data is shared with the website: **`src/initiatives.json`** (not in this fol
    { "slug": "example", "name": "Example", "stage": "In development", "aim": "that ...",
      "about": "It uses ...", "mark": "example.png", "hashtags": ["example", "acesside"] }
    ```
-   `aim` finishes "An initiative with one aim: ..."; the stage becomes "It is in development."; leave `mark` out for an initiative without a logo. An entry with only a `summary` (no `aim`) is listed on the website but has no page or post.
+   `markScale` (optional, 0.6 to 1) evens out visual weight when a mark is much heavier than the others, e.g. 0.75 for a large solid shape; `aim` finishes "An initiative with one aim: ..."; the stage becomes "It is in development."; leave `mark` out for an initiative without a logo. An entry with only a `summary` (no `aim`) is listed on the website but has no page or post.
 3. Run `node tools/make-initiative-posts.mjs` (or `... example` for one). It makes the posts, caption (with the link `acesside.com/initiatives/example`), alt text, and a web-sized copy of the mark in `src/assets/marks/`. Then `node build.mjs` publishes the page at `acesside.com/initiatives/example`.
 
 The renderer stops and says what is wrong if a post breaks the format (margins, overlaps, type, a mark in the wrong colour, the name repeated in the text) or if any text contains a term the founders keep confidential (`tools/guard.mjs`).

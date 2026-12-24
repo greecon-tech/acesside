@@ -12,6 +12,7 @@ import { esc } from './layout.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(readFileSync(join(here, 'initiatives.json'), 'utf8')).initiatives;
 
+export const MARK_SCALES = [1, 0.9, 0.8, 0.75, 0.7, 0.6];
 const problems = [];
 const seen = new Set();
 for (const i of raw) {
@@ -20,6 +21,7 @@ for (const i of raw) {
   seen.add(i.slug);
   if (!i.name || !i.stage) problems.push(`"${i.slug}": needs a name and a stage`);
   if (!i.aim && !i.summary) problems.push(`"${i.slug}": needs an aim (for its own page) or a summary`);
+  if (i.markScale !== undefined && !MARK_SCALES.includes(i.markScale)) problems.push(`"${i.slug}": markScale must be one of ${MARK_SCALES.join(', ')}`);
   if (i.mark && !existsSync(join(here, '..', 'brand/social/initiatives/marks', i.mark))) problems.push(`"${i.slug}": mark "${i.mark}" not found in brand/social/initiatives/marks/`);
 }
 if (problems.length) throw new Error('src/initiatives.json:\n  ' + problems.join('\n  '));

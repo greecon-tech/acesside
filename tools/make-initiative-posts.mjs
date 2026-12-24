@@ -54,7 +54,7 @@ for (const ini of initiatives.filter((i) => i.hasPage && (!only || i.slug === on
     const [w, h] = f === 'portrait' ? [1080, 1350] : [1080, 1080];
     for (const v of ['light', 'night', 'primary']) {
       const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-      await page.addInitScript((data) => { window.INITIATIVE = data; }, { name: ini.name, aim: ini.aim, status: statusSentence(ini), about: ini.about, mark: ini.mark ? `marks/${ini.mark}` : null });
+      await page.addInitScript((data) => { window.INITIATIVE = data; }, { name: ini.name, aim: ini.aim, status: statusSentence(ini), about: ini.about, mark: ini.mark ? `marks/${ini.mark}` : null, markScale: ini.markScale || 1 });
       await page.goto(pathToFileURL(join(dir, 'template.html')).href + `?v=${v}&f=${f}`);
       await page.evaluate(() => window.__ready);
       const r = await page.evaluate(({ v, expect }) => {
@@ -85,7 +85,9 @@ for (const ini of initiatives.filter((i) => i.hasPage && (!only || i.slug === on
         const g = [...s.querySelectorAll('.top .g')].find(shown);
         if (expect.mark && !g) problems.push('the initiative mark is missing');
         if (g) {
-          if (g.getBoundingClientRect().height > 100) problems.push(`the mark is ${Math.round(g.getBoundingClientRect().height)}px tall: logos must stay small`);
+          const gh = g.getBoundingClientRect().height;
+          if (gh > 100) problems.push(`the mark is ${Math.round(gh)}px tall: logos must stay small`);
+          if (gh < 36) problems.push(`the mark is only ${Math.round(gh)}px tall: too small to read`);
           if (getComputedStyle(g).filter !== `url("#mono-${v}")`) problems.push('the mark is not drawn in the single ink colour');
         }
         // Brand Book typography

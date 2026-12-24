@@ -38,7 +38,7 @@ const pages = initiatives.filter((i) => i.hasPage).map((i) => ({
 <p class="lead">${esc(i.lede)}</p>
 <p class="initiative__status">${esc(i.stage)}</p>
 </div>
-${mark ? `<img class="mark" src="${mark.url}" width="${mark.width}" height="${mark.height}" alt="">` : ''}
+${mark ? `<img class="mark mark--s${Math.round((i.markScale || 1) * 100)}" src="${mark.url}" width="${mark.width}" height="${mark.height}" alt="">` : ''}
 </div>
 </section>
 <section class="band band--bone" aria-labelledby="stands">

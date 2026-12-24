@@ -4,7 +4,8 @@
 <title>Ace’s Side initiative post: the standard format</title>
 <style>
 /* THE STANDARD FORMAT for every Ace's Side initiative. Only the data changes (initiatives.json); the layout never does.
-   - Top bar: the Ace's Side logo (left) and the initiative's mark (right), both small. The mark is ALWAYS drawn in one
+   - Top bar: the Ace's Side logo (left) and the initiative's mark (right), both small (the mark is 64px high, or less when its
+     'markScale' evens out its visual weight). The mark is ALWAYS drawn in one
      ink colour (black on Light, Bone on Night, Stone on Primary), whatever colour its original is: one family, not a mix.
    - Label: always "Initiatives". Headline: the initiative's name. Then: its one aim, then its stage and what it uses.
    - The name "Ace's Side" is not repeated in the text: the logo carries it.
@@ -76,7 +77,7 @@ h1.wrap{white-space:normal}
   document.querySelector('.lede').textContent = `An initiative with one aim: ${d.aim}.`;
   document.querySelector('.body p').textContent = [d.status, d.about].filter(Boolean).join(' ');
   const g = document.querySelector('.top .g');
-  if (d.mark) g.src = d.mark; else g.remove();
+  if (d.mark) { g.src = d.mark; g.style.height = (64 * (d.markScale || 1)) + 'px'; } else g.remove();
   // Fit the name on one line (a long name shrinks, down to 56px; beyond that it wraps).
   window.__ready = document.fonts.ready.then(() => {
     let fs = parseFloat(getComputedStyle(h1).fontSize);
