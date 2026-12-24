@@ -3,16 +3,19 @@
 Every Ace's Side initiative gets the same social post. Only the words change; the layout never does.
 
 ## The format
-- **Top bar:** the Ace's Side logo (left) and the initiative's mark (right), both small. The mark is **always one flat ink colour** whatever colour the original is: black on Light, Bone on Night, Stone on Primary. One family, not a mix.
-- **Label:** always "Initiatives".
-- **Headline:** the initiative's name, in Michroma capitals.
-- **Then:** "An initiative with one aim: ...", followed by the stage and what it uses.
-- The words "Ace's Side" are not repeated in the text: the logo carries them.
-- **Typography (Brand Book):** display text in Michroma, capitals, +12% letter-spacing; message in Inter Regular; two typefaces only. 96px margin; nothing under 26px.
+Every initiative gets the same post. Only the words change; the layout never does.
 
-Three Ace's Side colour versions (light, night, primary), plus a caption and alt text, in `out/<slug>/`.
+**The square (1080x1080) is the default and the chosen design.** It is a poster card built for the Instagram profile grid, which shows every post as a centred 3:4 tile (from a square only the middle 810px, x 135 to 945, is seen there). A thin frame that is itself a 3:4 tile (760x1012) holds, all centred:
+- the label **"Initiatives"** at the top;
+- the initiative's **mark** as the focal point, drawn in **one flat ink colour** whatever its original colour (black on Light, Bone on Night, Stone on Primary), so every initiative looks like one family;
+- its **name** in Michroma capitals (52px; a long name shrinks, then wraps);
+- one line for its **aim**: "One aim: ...";
+- its **stage** ("In development", "In progress") with a small square bullet;
+- the **Ace's Side logo** at the foot.
 
-**Sizes.** The default is the **square (1080x1080), built for the Instagram profile grid**. The grid shows every post as a centred 3:4 tile, so from a square only the middle 810px (x 135 to 945) is seen there. The square therefore keeps everything in one 700px column (x 190 to 890), with small type (name 64px, text 30 to 34px), the block in the middle of the picture. The renderer measures the real pixels and fails if any ink reaches outside x 150 to 929. For the 1080x1350 portrait (LinkedIn, or the Instagram feed when the grid does not matter) run `FORMATS=portrait,square node tools/make-initiative-posts.mjs`; the portrait keeps the larger type.
+Small type throughout (aim 30px, stage 26px). The longer description is not on the picture: it is in the caption and on the initiative's page. "Ace's Side" is never repeated in the text: the logo carries it. An initiative without a mark simply has no mark (the name leads).
+
+Three Ace's Side colour versions (light, night, primary) with a caption and alt text in `out/<slug>/`. The **portrait (1080x1350, for LinkedIn)** is optional: `FORMATS=portrait,square node tools/make-initiative-posts.mjs`. It keeps the earlier layout (logos small in a top bar, then label, name, aim and description, left-aligned), not the card.
 
 ## Adding an initiative
 The data is shared with the website: **`src/initiatives.json`** (not in this folder).
@@ -25,7 +28,7 @@ The data is shared with the website: **`src/initiatives.json`** (not in this fol
    `markScale` (optional, 0.6 to 1) evens out visual weight when a mark is much heavier than the others, e.g. 0.75 for a large solid shape; `aim` finishes "An initiative with one aim: ..."; the stage becomes "It is in development."; leave `mark` out for an initiative without a logo. An entry with only a `summary` (no `aim`) is listed on the website but has no page or post.
 3. Run `node tools/make-initiative-posts.mjs` (or `... example` for one). It makes the posts, caption (with the link `acesside.com/initiatives/example`), alt text, and a web-sized copy of the mark in `src/assets/marks/`. Then `node build.mjs` publishes the page at `acesside.com/initiatives/example`.
 
-The renderer stops and says what is wrong if a post breaks the format (margins, overlaps, type, a mark in the wrong colour, the name repeated in the text) or if any text contains a term the founders keep confidential (`tools/guard.mjs`).
+The renderer stops and says what is wrong if a post breaks the format (the frame not 3:4, anything off-centre or closer than 40px to the frame, type off-brand, a mark in the wrong colour, the name repeated in the text, any ink outside the part the profile grid shows) or if any text contains a term the founders keep confidential (`tools/guard.mjs`).
 
 ## Before posting
 **Deploy first.** The caption links to `acesside.com/initiatives/<slug>`: do not post until the site is live at that address, or the link will not work.

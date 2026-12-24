@@ -3,18 +3,21 @@
 <meta charset="utf-8">
 <title>Ace’s Side initiative post: the standard format</title>
 <style>
-/* THE STANDARD FORMAT for every Ace's Side initiative. Only the data changes (initiatives.json); the layout never does.
-   - Top bar: the Ace's Side logo (left) and the initiative's mark (right), both small (the mark is 64px high, or less when its
-     'markScale' evens out its visual weight). The mark is ALWAYS drawn in one
-     ink colour (black on Light, Bone on Night, Stone on Primary), whatever colour its original is: one family, not a mix.
-   - Label: always "Initiatives". Headline: the initiative's name. Then: its one aim, then its stage and what it uses.
-   - The name "Ace's Side" is not repeated in the text: the logo carries it.
-   Brand Book typography: display text (label, headline, wordmark) in Michroma, capitals, letter-spacing +12%;
-   message text in Inter Regular; two typefaces only. 96px margin, nothing under 26px.
-   Three approved colour versions (?v=light|night|primary), two sizes (?f=portrait 1080x1350 | square 1080x1080).
-   THE SQUARE IS DESIGNED FOR THE INSTAGRAM PROFILE GRID. The grid shows every post as a centred 3:4 tile, so from a 1080x1080
-   square only the middle 810px (x 135 to 945) is seen there. Everything in the square therefore sits in one 700px column
-   (x 190 to 890), type is small, and nothing is left-aligned to the picture's edge. */
+/* THE STANDARD FORMAT for every Ace's Side initiative. Only the data changes (src/initiatives.json); the layout never does.
+   Three approved colour versions (?v=light|night|primary), two sizes (?f=square 1080x1080 | portrait 1080x1350).
+   Brand Book typography throughout: display text (label, name, wordmark) in Michroma, capitals, letter-spacing +12%;
+   message text in Inter Regular; two typefaces only. The initiative's mark is ALWAYS drawn in one ink colour (black on Light,
+   Bone on Night, Stone on Primary), whatever colour its original is: one family, not a mix. "Ace's Side" is never repeated in
+   the text: the logo carries it.
+
+   SQUARE (the default; the founders' chosen design, "B"). Built for the Instagram profile grid, which shows every post as a
+   centred 3:4 tile: from a 1080x1080 square only the middle 810px (x 135 to 945) is seen there. So the square is a poster card:
+   a thin frame that is itself a 3:4 tile (760 x 1012, x 160 to 920), and inside it, all centred:
+     label "Initiatives" at the top, the initiative's MARK as the focal point, its NAME, one line for its AIM, its STAGE,
+     and the Ace's Side logo at the foot. Small type: name 52px, aim 30px, stage 26px. The longer description stays in the caption.
+
+   PORTRAIT (1080x1350; the earlier layout, kept for LinkedIn): the Ace's Side logo and the mark small in a top bar, then label,
+   name, aim and description, left-aligned, 96px margin. */
 @font-face{font-family:Michroma;src:url(../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
 @font-face{font-family:Inter;src:url(../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,19 +26,22 @@
 .primary{--bg:#444444;--ink:#F7F1E8}    /* Primary: Stone marks and Bone text on Charcoal */
 html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);padding:96px}
-.square .slide{height:1080px}
+.square .slide{height:1080px;padding:0}
 .e{display:none}
 .light .e-light,.night .e-night,.primary .e-primary{display:block}
 .light .g{filter:url(#mono-light)}
 .night .g{filter:url(#mono-night)}
 .primary .g{filter:url(#mono-primary)}
+.lockup{display:flex;align-items:center}
+.lockup span{font:400 22px/1 Michroma;letter-spacing:.12em;position:relative;top:1px}
 
+/* ---------- portrait ---------- */
+.card{display:none}
 .main{display:flow-root}
 .top{display:flex;justify-content:space-between;align-items:center;height:64px}
 .top .g{height:64px;width:auto}
-.lockup{display:flex;align-items:center;gap:16px}
-.lockup img{height:92px;width:auto;margin:-14px 0}
-.lockup span{font:400 22px/1 Michroma;letter-spacing:.12em;position:relative;top:1px}
+.legacy .lockup{gap:16px}
+.legacy .lockup img{height:92px;width:auto;margin:-14px 0}
 .label{margin-top:250px;font:400 26px/1.3 Michroma;letter-spacing:.12em;text-transform:uppercase}
 h1{margin-top:30px;font:400 110px/1.15 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none;white-space:nowrap}
 h1.wrap{white-space:normal}
@@ -43,15 +49,21 @@ h1.wrap{white-space:normal}
 .body{margin-top:34px;max-width:800px;font:400 40px/1.45 Inter}
 .body p{text-wrap:pretty}
 
-/* square (1080 x 1080): profile-grid safe. One centred 700px column, small type, block in the middle of the picture. */
-.square .slide{padding:0;display:flex;align-items:center}
-.square .top{position:absolute;top:96px;left:190px;width:700px}
-.square .lockup{margin-left:-21px}  /* the Emblem file has clear space: this puts its visible edge on the column */
-.square .main{margin-left:190px;width:700px}
-.square .label{margin-top:0}
-.square h1{margin-top:22px;font-size:64px}
-.square .lede{margin-top:28px;font-size:34px;line-height:1.4;max-width:700px}
-.square .body{margin-top:22px;font-size:30px;line-height:1.5;max-width:700px}
+/* ---------- square: the poster card ---------- */
+.square .legacy{display:none}
+.square .card{display:block;position:absolute;inset:0}
+.card .frame{position:absolute;left:160px;top:34px;width:760px;height:1012px;border:2px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.card .label{position:absolute;top:104px;left:190px;width:700px;margin:0;padding-left:.12em;text-align:center}
+.card .centre{position:absolute;left:190px;width:700px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card .g{height:156px;width:auto;display:block}
+.card .name{margin-top:52px;padding-left:.12em;font:400 52px/1.15 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none;white-space:nowrap}
+.card .name:first-child{margin-top:0}
+.card .name.wrap{white-space:normal}
+.card .aim{margin-top:28px;font:400 30px/1.42 Inter;max-width:560px;text-wrap:balance}
+.card .stage{margin-top:32px;display:flex;align-items:center;gap:14px;font:400 26px/1 Inter}
+.card .stage i{display:block;width:12px;height:12px;background:var(--ink);flex:none}
+.card .lockup{position:absolute;bottom:100px;left:0;right:0;justify-content:center;gap:14px}
+.card .lockup img{height:80px;width:auto;margin:-12px 0 -12px -19px}  /* -19px: the Emblem file's own clear space, so the ink is what is centred */
 </style>
 <body>
 <!-- one solid ink colour per version, keeping only the shape (alpha) of the mark -->
@@ -61,40 +73,76 @@ h1.wrap{white-space:normal}
   <filter id="mono-primary" color-interpolation-filters="sRGB"><feFlood flood-color="#A8A59F"/><feComposite in2="SourceAlpha" operator="in"/></filter>
 </svg>
 <section class="slide">
-  <header class="top">
+  <div class="legacy">
+    <header class="top">
+      <div class="lockup">
+        <img class="e e-light" src="../../aces-side-black-mark.svg" alt="">
+        <img class="e e-night" src="../../mark-cream.svg" alt="">
+        <img class="e e-primary" src="../../aces-side-medium-mark.svg" alt="">
+        <span>ACE’S SIDE</span>
+      </div>
+      <img class="g" alt="">
+    </header>
+    <div class="main">
+      <p class="label">Initiatives</p>
+      <h1></h1>
+      <p class="lede"></p>
+      <div class="body"><p></p></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="frame"></div>
+    <p class="label">Initiatives</p>
+    <div class="centre">
+      <img class="g" alt="">
+      <div class="name"></div>
+      <p class="aim"></p>
+      <div class="stage"><i></i><span></span></div>
+    </div>
     <div class="lockup">
       <img class="e e-light" src="../../aces-side-black-mark.svg" alt="">
       <img class="e e-night" src="../../mark-cream.svg" alt="">
       <img class="e e-primary" src="../../aces-side-medium-mark.svg" alt="">
       <span>ACE’S SIDE</span>
     </div>
-    <img class="g" alt="">
-  </header>
-  <div class="main">
-    <p class="label">Initiatives</p>
-    <h1></h1>
-    <p class="lede"></p>
-    <div class="body"><p></p></div>
   </div>
 </section>
 <script>
-  // The renderer sets window.INITIATIVE (one entry of initiatives.json) before this runs.
+  // The renderer sets window.INITIATIVE (one entry of src/initiatives.json) before this runs.
   const q = new URLSearchParams(location.search);
-  document.body.className = (q.get('v') || 'light') + ' ' + (q.get('f') || 'portrait');
-  const d = window.INITIATIVE || { name: 'Initiative', aim: 'that something is done', status: '', about: '', mark: null };
-  const h1 = document.querySelector('h1');
+  const fmt = q.get('f') || 'portrait';
+  document.body.className = (q.get('v') || 'light') + ' ' + fmt;
+  const d = window.INITIATIVE || { name: 'Initiative', aim: 'that something is done', status: '', stage: '', about: '', mark: null };
+  const scale = d.markScale || 1;
+
+  // portrait
+  const L = document.querySelector('.legacy');
+  const h1 = L.querySelector('h1');
   h1.textContent = d.name;
-  document.querySelector('.lede').textContent = `An initiative with one aim: ${d.aim}.`;
-  document.querySelector('.body p').textContent = [d.status, d.about].filter(Boolean).join(' ');
-  const g = document.querySelector('.top .g');
-  if (d.mark) { g.src = d.mark; g.style.height = (64 * (d.markScale || 1)) + 'px'; } else g.remove();
-  // Fit the name on one line inside its column (a long name shrinks, down to 56px portrait / 40px square; beyond that it wraps).
+  L.querySelector('.lede').textContent = `An initiative with one aim: ${d.aim}.`;
+  L.querySelector('.body p').textContent = [d.status, d.about].filter(Boolean).join(' ');
+  const g = L.querySelector('.top .g');
+  if (d.mark) { g.src = d.mark; g.style.height = (64 * scale) + 'px'; } else g.remove();
+
+  // square card
+  const C = document.querySelector('.card');
+  const nm = C.querySelector('.name');
+  nm.textContent = d.name;
+  C.querySelector('.aim').textContent = `One aim: ${d.aim}.`;
+  C.querySelector('.stage span').textContent = d.stage;
+  const gm = C.querySelector('.g');
+  if (d.mark) { gm.src = d.mark; gm.style.height = (156 * scale) + 'px'; } else gm.remove();
+
+  // Fit each name on one line (a long name shrinks; beyond the floor it wraps).
   window.__ready = document.fonts.ready.then(() => {
-    const maxW = h1.parentElement.clientWidth, floor = document.body.classList.contains('square') ? 40 : 56;
-    let fs = parseFloat(getComputedStyle(h1).fontSize);
-    while (h1.scrollWidth > maxW && fs > floor) { fs -= 2; h1.style.fontSize = fs + 'px'; }
-    if (h1.scrollWidth > maxW) h1.classList.add('wrap');
-    return g.complete === false ? new Promise((r) => (g.onload = r)) : true;
+    const fit = (el, maxW, floor) => {
+      let fs = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > maxW && fs > floor) { fs -= 2; el.style.fontSize = fs + 'px'; }
+      if (el.scrollWidth > maxW) el.classList.add('wrap');
+    };
+    if (fmt === 'square') fit(nm, 660, 32); else fit(h1, h1.parentElement.clientWidth, 56);
+    const m = fmt === 'square' ? gm : g;
+    return m && m.complete === false ? new Promise((r) => (m.onload = r)) : true;
   });
 </script>
 </body>
