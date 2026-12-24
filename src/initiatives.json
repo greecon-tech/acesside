@@ -9,7 +9,10 @@
       "mark": "presence-os.png",
       "aim": "that Presence is built step by step, first in ourselves and then wherever we are called",
       "about": "Presence is full awareness, responsibility and empowerment, held at the same time. Presence OS is the ground everything else stands on.",
-      "hashtags": ["presenceos", "acesside"]
+      "hashtags": [
+        "presenceos",
+        "acesside"
+      ]
     },
     {
       "slug": "greecon",
@@ -18,7 +21,23 @@
       "aim": "that the world manages its natural resources",
       "about": "It uses technology to connect the operations behind energy, water, agriculture and other natural resources in one place.",
       "mark": "greecon.png",
-      "hashtags": ["greecon", "acesside", "naturalresources"]
+      "hashtags": [
+        "greecon",
+        "acesside",
+        "naturalresources"
+      ]
+    },
+    {
+      "slug": "genority",
+      "name": "Genority",
+      "stage": "In progress",
+      "aim": "that what is begun with purpose becomes an enduring legacy",
+      "about": "It has three pillars: Organization, Agency and Academy.",
+      "mark": "genority.png",
+      "hashtags": [
+        "genority",
+        "acesside"
+      ]
     }
   ]
 }
