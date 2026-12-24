@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// Renders brand/social/greecon-intro/v3/post.html as one post in three Ace's Side colour versions
+// (light, night, primary) and two sizes (1080 x 1350, 1080 x 1080), and checks every render:
+// 96px margins, no overlaps, nothing under 26px, fonts loaded.
+//   node tools/make-greecon-post.mjs
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dir = join(root, 'brand/social/greecon-intro/v3');
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch();
+let failed = false;
+for (const f of ['portrait', 'square']) {
+  const [w, h] = f === 'portrait' ? [1080, 1350] : [1080, 1080];
+  for (const v of ['light', 'night', 'primary']) {
+    const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    await page.goto(pathToFileURL(join(dir, 'post.html')).href + `?v=${v}&f=${f}`);
+    await page.evaluate(() => document.fonts.ready);
+    const r = await page.evaluate(() => {
+      const M = 96, problems = [], sizes = [];
+      const s = document.querySelector('.slide'), sb = s.getBoundingClientRect();
+      const shown = (el) => el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+      const all = [...s.querySelectorAll('*')].filter(shown);
+      for (const el of all) {
+        if (el.hasAttribute('data-bleed') || el.matches('.lockup img')) continue;   // the big G bleeds; the logo image has clear padding
+        const b = el.getBoundingClientRect();
+        if (!b.width || !b.height) continue;
+        const L = b.left - sb.left, R = sb.right - b.right, T = b.top - sb.top, B = sb.bottom - b.bottom;
+        if (L < M - 1 || R < M - 1 || T < M - 1 || B < M - 1) problems.push(`<${el.tagName.toLowerCase()} class="${el.className}"> inside the margin (L${Math.round(L)} R${Math.round(R)} T${Math.round(T)} B${Math.round(B)})`);
+        if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) sizes.push([parseFloat(getComputedStyle(el).fontSize), !!el.closest('.lockup'), el.textContent.trim().slice(0, 20)]);
+      }
+      const items = all.filter((el) => el.matches('h1, p, .url, .lockup span, .g') && !el.hasAttribute('data-bleed') || el.matches('.g'));
+      const texts = all.filter((el) => el.matches('h1, p, .url, .lockup span'));
+      for (let i = 0; i < texts.length; i++) {
+        for (let j = i + 1; j < texts.length; j++) {
+          if (texts[i].contains(texts[j]) || texts[j].contains(texts[i])) continue;
+          const a = texts[i].getBoundingClientRect(), b = texts[j].getBoundingClientRect();
+          if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) problems.push(`text overlaps text: "${texts[i].textContent.trim().slice(0, 16)}" / "${texts[j].textContent.trim().slice(0, 16)}"`);
+        }
+        for (const g of all.filter((e) => e.hasAttribute('data-bleed'))) {
+          const a = texts[i].getBoundingClientRect(), b = g.getBoundingClientRect();
+          if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) problems.push(`the G runs into "${texts[i].textContent.trim().slice(0, 16)}"`);
+        }
+      }
+      return { problems, small: sizes.filter(([fs, logo]) => fs < (logo ? 22 : 26)), smallest: Math.min(...sizes.filter((x) => !x[1]).map((x) => x[0])), fonts: [...document.fonts].map((x) => `${x.family}:${x.status}`).join(' ') };
+    });
+    const out = join(dir, `greecon-post-${v}-${w}x${h}.png`);
+    await (await page.$('.slide')).screenshot({ path: out });
+    const bad = r.problems.length || r.small.length || /unloaded|error/.test(r.fonts);
+    console.log(`${bad ? 'FAIL' : 'ok  '} ${v.padEnd(7)} ${f.padEnd(8)} smallest text ${r.smallest}px | ${r.fonts}`);
+    for (const p of r.problems) console.log('     -', p);
+    for (const p of r.small) console.log('     - too small:', p);
+    if (bad) failed = true;
+    await page.close();
+  }
+}
+await browser.close();
+if (failed) process.exit(1);

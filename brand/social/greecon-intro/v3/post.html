@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Greecon, an Ace’s Side initiative: single post, three brand colour versions, two sizes</title>
+<style>
+/* One post. Three approved Ace's Side colour versions (set with ?v=light|night|primary) and two sizes
+   (?f=portrait 1080x1350 | square 1080x1080). Rules: 96px margin, nothing under 26px, one image (the G),
+   Michroma for display words, Inter for sentences. The G keeps Greecon's green wherever it reads (3:1 or better),
+   and goes to Stone on Charcoal where green would be too faint. */
+@font-face{font-family:Michroma;src:url(../../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
+@font-face{font-family:Inter;src:url(../../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+.light{--bg:#F7F1E8;--ink:#050505}      /* Light: Void ink on Bone  */
+.night{--bg:#050505;--ink:#F7F1E8}      /* Night: Bone on Void      */
+.primary{--bg:#444444;--ink:#F7F1E8}    /* Primary: Stone mark and Bone text on Charcoal */
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--ink);padding:96px}
+.square .slide{height:1080px}
+.e,.g{display:none}
+.light .e-light,.night .e-night,.primary .e-primary{display:block}
+.light .g-color,.night .g-color,.primary .g-stone{display:block}
+
+.top{display:flex;justify-content:space-between;align-items:center;height:64px}
+.lockup{display:flex;align-items:center;gap:16px}
+.lockup img{height:92px;width:auto;margin:-14px 0}
+.lockup span{font:400 22px/1 Michroma;letter-spacing:.12em;position:relative;top:1px}
+.url{font:500 28px/1 Inter}
+.label{margin-top:140px;font:400 26px/1.3 Michroma;letter-spacing:.16em;text-transform:uppercase}
+h1{margin-top:34px;font:400 72px/1.22 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none}
+.lede{margin-top:50px;font:500 44px/1.32 Inter;letter-spacing:-.005em;max-width:888px}
+.g{position:absolute;right:96px;top:930px;height:470px;width:auto}
+.foot{position:absolute;left:96px;bottom:96px;width:470px}
+.desc{font:400 32px/1.38 Inter}
+.status{margin-top:36px;display:flex;align-items:center;gap:14px;font:400 28px/1.2 Inter}
+.status i{width:14px;height:14px;background:var(--ink);display:block;flex:none}
+.by{margin-top:14px;font:400 30px/1.4 Inter}
+.by b{font-weight:600}
+
+/* square (1080 x 1080): same system, tighter */
+.square .label{margin-top:74px}
+.square h1{font-size:64px;margin-top:26px}
+.square .lede{font-size:38px;max-width:570px;margin-top:34px}
+.square .g{height:420px;top:688px}
+.square .desc{display:none}
+.square .status{margin-top:0}
+</style>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.body.className = (q.get('v') || 'light') + ' ' + (q.get('f') || 'portrait');
+</script>
+<section class="slide">
+  <header class="top">
+    <div class="lockup">
+      <img class="e e-light" src="../../../aces-side-black-mark.svg" alt="">
+      <img class="e e-night" src="../../../mark-cream.svg" alt="">
+      <img class="e e-primary" src="../../../aces-side-medium-mark.svg" alt="">
+      <span>ACE’S SIDE</span>
+    </div>
+    <span class="url">acesside.com</span>
+  </header>
+  <p class="label">Introducing Greecon</p>
+  <h1>The world<br>runs on its<br>natural<br>resources.</h1>
+  <p class="lede">Greecon is being built to help the world manage them.</p>
+  <img class="g g-color" data-bleed src="../greecon-g.png" alt="">
+  <img class="g g-stone" data-bleed src="../greecon-g-stone.png" alt="">
+  <div class="foot">
+    <p class="desc">One unified technology for natural resources operations.</p>
+    <p class="status"><i></i>In development</p>
+    <p class="by"><b>An Ace’s Side initiative</b><br>Timeless. For humanity.</p>
+  </div>
+</section>
+</body>
+</html>
