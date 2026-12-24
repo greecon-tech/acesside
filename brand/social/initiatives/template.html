@@ -11,7 +11,10 @@
    - The name "Ace's Side" is not repeated in the text: the logo carries it.
    Brand Book typography: display text (label, headline, wordmark) in Michroma, capitals, letter-spacing +12%;
    message text in Inter Regular; two typefaces only. 96px margin, nothing under 26px.
-   Three approved colour versions (?v=light|night|primary), two sizes (?f=portrait 1080x1350 | square 1080x1080). */
+   Three approved colour versions (?v=light|night|primary), two sizes (?f=portrait 1080x1350 | square 1080x1080).
+   THE SQUARE IS DESIGNED FOR THE INSTAGRAM PROFILE GRID. The grid shows every post as a centred 3:4 tile, so from a 1080x1080
+   square only the middle 810px (x 135 to 945) is seen there. Everything in the square therefore sits in one 700px column
+   (x 190 to 890), type is small, and nothing is left-aligned to the picture's edge. */
 @font-face{font-family:Michroma;src:url(../../../src/assets/fonts/michroma-400.woff2) format('woff2')}
 @font-face{font-family:Inter;src:url(../../../src/assets/fonts/inter-var.woff2) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,6 +30,7 @@ html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans
 .night .g{filter:url(#mono-night)}
 .primary .g{filter:url(#mono-primary)}
 
+.main{display:flow-root}
 .top{display:flex;justify-content:space-between;align-items:center;height:64px}
 .top .g{height:64px;width:auto}
 .lockup{display:flex;align-items:center;gap:16px}
@@ -39,11 +43,15 @@ h1.wrap{white-space:normal}
 .body{margin-top:34px;max-width:800px;font:400 40px/1.45 Inter}
 .body p{text-wrap:pretty}
 
-/* square (1080 x 1080): the same system, tighter */
-.square .label{margin-top:104px}
-.square h1{font-size:108px;margin-top:24px}
-.square .lede{font-size:42px;margin-top:34px}
-.square .body{font-size:36px;margin-top:28px}
+/* square (1080 x 1080): profile-grid safe. One centred 700px column, small type, block in the middle of the picture. */
+.square .slide{padding:0;display:flex;align-items:center}
+.square .top{position:absolute;top:96px;left:190px;width:700px}
+.square .lockup{margin-left:-21px}  /* the Emblem file has clear space: this puts its visible edge on the column */
+.square .main{margin-left:190px;width:700px}
+.square .label{margin-top:0}
+.square h1{margin-top:22px;font-size:64px}
+.square .lede{margin-top:28px;font-size:34px;line-height:1.4;max-width:700px}
+.square .body{margin-top:22px;font-size:30px;line-height:1.5;max-width:700px}
 </style>
 <body>
 <!-- one solid ink colour per version, keeping only the shape (alpha) of the mark -->
@@ -62,10 +70,12 @@ h1.wrap{white-space:normal}
     </div>
     <img class="g" alt="">
   </header>
-  <p class="label">Initiatives</p>
-  <h1></h1>
-  <p class="lede"></p>
-  <div class="body"><p></p></div>
+  <div class="main">
+    <p class="label">Initiatives</p>
+    <h1></h1>
+    <p class="lede"></p>
+    <div class="body"><p></p></div>
+  </div>
 </section>
 <script>
   // The renderer sets window.INITIATIVE (one entry of initiatives.json) before this runs.
@@ -78,11 +88,12 @@ h1.wrap{white-space:normal}
   document.querySelector('.body p').textContent = [d.status, d.about].filter(Boolean).join(' ');
   const g = document.querySelector('.top .g');
   if (d.mark) { g.src = d.mark; g.style.height = (64 * (d.markScale || 1)) + 'px'; } else g.remove();
-  // Fit the name on one line (a long name shrinks, down to 56px; beyond that it wraps).
+  // Fit the name on one line inside its column (a long name shrinks, down to 56px portrait / 40px square; beyond that it wraps).
   window.__ready = document.fonts.ready.then(() => {
+    const maxW = h1.parentElement.clientWidth, floor = document.body.classList.contains('square') ? 40 : 56;
     let fs = parseFloat(getComputedStyle(h1).fontSize);
-    while (h1.scrollWidth > 888 && fs > 56) { fs -= 2; h1.style.fontSize = fs + 'px'; }
-    if (h1.scrollWidth > 888) h1.classList.add('wrap');
+    while (h1.scrollWidth > maxW && fs > floor) { fs -= 2; h1.style.fontSize = fs + 'px'; }
+    if (h1.scrollWidth > maxW) h1.classList.add('wrap');
     return g.complete === false ? new Promise((r) => (g.onload = r)) : true;
   });
 </script>

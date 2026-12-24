@@ -10,7 +10,9 @@ Every Ace's Side initiative gets the same social post. Only the words change; th
 - The words "Ace's Side" are not repeated in the text: the logo carries them.
 - **Typography (Brand Book):** display text in Michroma, capitals, +12% letter-spacing; message in Inter Regular; two typefaces only. 96px margin; nothing under 26px.
 
-Three Ace's Side colour versions (light, night, primary) x two sizes (1080x1350 for LinkedIn and Instagram, 1080x1080 square) = six images per initiative, plus a caption and alt text, in `out/<slug>/`.
+Three Ace's Side colour versions (light, night, primary), plus a caption and alt text, in `out/<slug>/`.
+
+**Sizes.** The default is the **square (1080x1080), built for the Instagram profile grid**. The grid shows every post as a centred 3:4 tile, so from a square only the middle 810px (x 135 to 945) is seen there. The square therefore keeps everything in one 700px column (x 190 to 890), with small type (name 64px, text 30 to 34px), the block in the middle of the picture. The renderer measures the real pixels and fails if any ink reaches outside x 150 to 929. For the 1080x1350 portrait (LinkedIn, or the Instagram feed when the grid does not matter) run `FORMATS=portrait,square node tools/make-initiative-posts.mjs`; the portrait keeps the larger type.
 
 ## Adding an initiative
 The data is shared with the website: **`src/initiatives.json`** (not in this folder).
