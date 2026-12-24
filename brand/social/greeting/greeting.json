@@ -1,9 +1,12 @@
 {
-  "_note": "Words and timing for the holiday greeting Story. The year is one value: change it here and re-render. Marks and names come from src/initiatives.json, so a new initiative is one more slug in 'initiatives'. Plain greeting only: no claims, no promotion; the logo carries the name 'Ace's Side', so the text does not repeat it.",
-  "year": 2027,
+  "_note": "Words and layout for the holiday greeting Story. Marks and names come from src/initiatives.json; a new initiative is one more slug here and one more node position. Plain greeting only: no claims, no promotion, no year; the logo carries the name 'Ace's Side', so the text does not repeat it.",
   "title": ["Happy", "Holidays"],
   "line": "Wishing you peace and good company.",
   "label": "Initiatives",
   "initiatives": ["presence-os", "greecon", "genority"],
-  "markHeights": { "presence-os": 136, "greecon": 156, "genority": 170 }
+  "markHeights": { "presence-os": 136, "greecon": 156, "genority": 170 },
+  "layout": {
+    "hub": { "x": 540, "y": 930, "height": 150 },
+    "nodes": [{ "x": 540, "y": 500 }, { "x": 300, "y": 1200 }, { "x": 780, "y": 1200 }]
+  }
 }
