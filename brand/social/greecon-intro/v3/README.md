@@ -3,6 +3,8 @@
 A plain communication from Ace's Side, not a promotion: what the initiative is and what stage it is at. Text carries the post; both logos are small.
 Three Ace's Side colour versions x two sizes = six PNG files.
 
+**Typography (Brand Book):** display text (the label, the headline, the names) in Michroma, capitals, letter-spacing +12%; the message in Inter Regular; two typefaces only. `tools/make-greecon-post.mjs` fails if any of this drifts.
+
 | Version | Notes |
 | --- | --- |
 | **light** (black on cream) | the default; the green Greecon G |

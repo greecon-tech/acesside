@@ -16,7 +16,7 @@ for (const f of ['portrait', 'square']) {
   const [w, h] = f === 'portrait' ? [1080, 1350] : [1080, 1080];
   for (const v of ['light', 'night', 'primary']) {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
-    await page.goto(pathToFileURL(join(dir, 'post.html')).href + `?v=${v}&f=${f}`);
+    await page.goto(pathToFileURL(join(dir, process.env.POSTFILE || 'post.html')).href + `?v=${v}&f=${f}`);
     await page.evaluate(() => document.fonts.ready);
     const r = await page.evaluate(() => {
       const M = 96, problems = [], sizes = [];
@@ -44,6 +44,20 @@ for (const f of ['portrait', 'square']) {
           if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) problems.push(`the G runs into "${texts[i].textContent.trim().slice(0, 16)}"`);
         }
       }
+      // Brand Book typography: display = Michroma, capitals, about +12% letter-spacing; message = Inter regular; two typefaces only.
+      const fam = (el) => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      const ratio = (el) => parseFloat(getComputedStyle(el).letterSpacing) / parseFloat(getComputedStyle(el).fontSize);
+      for (const el of s.querySelectorAll('h1, .label, .sign span, .lockup span')) {
+        const cs = getComputedStyle(el);
+        if (fam(el) !== 'Michroma') problems.push(`display text "${el.textContent.trim().slice(0, 18)}" is set in ${fam(el)}, not Michroma`);
+        if (cs.textTransform !== 'uppercase' && el.textContent.trim() !== el.textContent.trim().toUpperCase()) problems.push(`display text "${el.textContent.trim().slice(0, 18)}" is not in capitals`);
+        const r = ratio(el); if (!(r >= 0.10 && r <= 0.14)) problems.push(`display text "${el.textContent.trim().slice(0, 18)}" letter-spacing is ${(r * 100).toFixed(1)}% (brand: about 12%)`);
+      }
+      for (const el of s.querySelectorAll('.body p')) {
+        if (fam(el) !== 'Inter' || getComputedStyle(el).fontWeight !== '400') problems.push(`message text is ${fam(el)} ${getComputedStyle(el).fontWeight}, not Inter Regular`);
+      }
+      const faces = new Set([...s.querySelectorAll('*')].filter((e) => e.getClientRects().length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map(fam));
+      if (faces.size > 2) problems.push(`more than two typefaces: ${[...faces].join(', ')}`);
       const g = [...document.querySelectorAll('.sign .g')].find((e) => e.getClientRects().length);
       if (g && g.getBoundingClientRect().height > 100) problems.push(`the Greecon G is ${Math.round(g.getBoundingClientRect().height)}px tall: logos must stay small`);
       return { problems, small: sizes.filter(([fs, logo]) => fs < (logo ? 22 : 26)), smallest: Math.min(...sizes.filter((x) => !x[1]).map((x) => x[0])), fonts: [...document.fonts].map((x) => `${x.family}:${x.status}`).join(' ') };
