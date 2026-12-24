@@ -4,6 +4,4 @@ One unified technology for natural resources operations, built on IoT and SCADA 
 
 Greecon is an Ace’s Side initiative. It is in development, and we will share more as it takes shape.
 
-Timeless. For humanity.
-
 #greecon #acesside #naturalresources #IoT #SCADA

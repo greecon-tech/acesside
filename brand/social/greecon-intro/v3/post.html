@@ -27,22 +27,16 @@ html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans
 .url{font:500 28px/1 Inter}
 .label{margin-top:140px;font:400 26px/1.3 Michroma;letter-spacing:.16em;text-transform:uppercase}
 h1{margin-top:34px;font:400 72px/1.22 Michroma;letter-spacing:.12em;text-transform:uppercase;font-synthesis:none}
-.lede{margin-top:50px;font:500 44px/1.32 Inter;letter-spacing:-.005em;max-width:888px}
+.lede{margin-top:50px;font:500 40px/1.34 Inter;letter-spacing:-.005em;max-width:888px}
 .g{position:absolute;right:96px;top:930px;height:470px;width:auto}
-.foot{position:absolute;left:96px;bottom:96px;width:470px}
-.desc{font:400 32px/1.38 Inter}
-.status{margin-top:36px;display:flex;align-items:center;gap:14px;font:400 28px/1.2 Inter}
-.status i{width:14px;height:14px;background:var(--ink);display:block;flex:none}
-.by{margin-top:14px;font:400 30px/1.4 Inter}
-.by b{font-weight:600}
+.desc{position:absolute;left:96px;bottom:96px;width:470px;font:400 32px/1.4 Inter}
 
-/* square (1080 x 1080): same system, tighter */
+/* square (1080 x 1080): the same system, tighter */
 .square .label{margin-top:74px}
 .square h1{font-size:64px;margin-top:26px}
-.square .lede{font-size:38px;max-width:570px;margin-top:34px}
+.square .lede{font-size:36px;max-width:570px;margin-top:34px}
 .square .g{height:420px;top:688px}
-.square .desc{display:none}
-.square .status{margin-top:0}
+.square .desc{font-size:28px;width:480px}
 </style>
 <body>
 <script>
@@ -61,14 +55,10 @@ h1{margin-top:34px;font:400 72px/1.22 Michroma;letter-spacing:.12em;text-transfo
   </header>
   <p class="label">Introducing Greecon</p>
   <h1>The world<br>runs on its<br>natural<br>resources.</h1>
-  <p class="lede">Greecon is being built to help the world manage them.</p>
+  <p class="lede">Greecon, an Ace’s Side initiative, is being built to help the world manage them.</p>
   <img class="g g-color" data-bleed src="../greecon-g.png" alt="">
   <img class="g g-stone" data-bleed src="../greecon-g-stone.png" alt="">
-  <div class="foot">
-    <p class="desc">One unified technology for natural resources operations.</p>
-    <p class="status"><i></i>In development</p>
-    <p class="by"><b>An Ace’s Side initiative</b><br>Timeless. For humanity.</p>
-  </div>
+  <p class="desc">One unified technology for natural resources operations.</p>
 </section>
 </body>
 </html>

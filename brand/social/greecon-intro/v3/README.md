@@ -18,7 +18,7 @@ Three Ace's Side colour versions x two sizes = six PNG files.
 `caption.txt`. The first sentence is the whole hook (98 characters), so it fits before LinkedIn's "see more" cut-off on a phone. Five hashtags, the safe number on Instagram.
 
 ## Alt text (paste into the platform's alt-text field)
-Introducing Greecon. The world runs on its natural resources. Greecon is being built to help the world manage them. One unified technology for natural resources operations. In development. An Ace's Side initiative. Timeless. For humanity. acesside.com. The Greecon G mark.
+Introducing Greecon. The world runs on its natural resources. Greecon, an Ace's Side initiative, is being built to help the world manage them. One unified technology for natural resources operations. acesside.com. The Greecon G mark.
 
 ## Claims to be able to prove before posting
 The post makes no environmental-performance claim: nothing is called sustainable, green, eco-friendly or planet-saving (the EU has banned such generic claims in consumer marketing since 27 September 2026). It says only what Greecon is *being built to do*.
