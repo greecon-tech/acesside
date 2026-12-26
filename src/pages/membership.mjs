@@ -1,5 +1,5 @@
 import { esc, pageHero, rankMark } from '../layout.mjs';
-import { stages, duties, oath } from '../content.mjs';
+import { stages, duties, oath, identity } from '../content.mjs';
 
 export default {
   path: '/membership/',
@@ -11,6 +11,22 @@ ${pageHero({
   title: 'Membership',
   lead: 'Members earn their place through training and service, in five stages. No one buys a rank.',
 })}
+<section class="band band--bone" aria-labelledby="people">
+<div class="wrap split">
+<div>
+<p class="eyebrow">Who we look for</p>
+<h2 class="display h2" id="people">The right people</h2>
+<p class="lead measure">${esc(identity.rightPeople)}</p>
+</div>
+<div>
+<p class="eyebrow">Core principles</p>
+<ul class="pairs">
+${identity.principles.map((p) => `<li><strong>${esc(p)}</strong></li>`).join('\n')}
+</ul>
+</div>
+</div>
+</section>
+
 <section class="band band--void" aria-labelledby="stages">
 <div class="wrap">
 <h2 class="display h2" id="stages">Five stages</h2>

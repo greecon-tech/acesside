@@ -1,5 +1,5 @@
 import { esc, btn, heroEmblem, starMark } from '../layout.mjs';
-import { divisions, presence, presenceQuestion, callSteps, lines, quote, initiativesNote } from '../content.mjs';
+import { divisions, presence, presenceQuestion, callSteps, lines, quote, initiativesNote, identity } from '../content.mjs';
 import { initiatives, initiativeCard } from '../initiatives.mjs';
 
 // The home page. The Doctrine is not published (no page, no link, no mention).
@@ -22,7 +22,7 @@ export default {
 <section class="band band--void hero">
 <div class="wrap hero__grid">
 <div class="hero__text">
-<p class="eyebrow">Ace’s Side</p>
+<p class="eyebrow">Ace’s Side · ${esc(identity.descriptor)}</p>
 <h1 class="display h1">When the world<br>needs us,<br>we are here.</h1>
 <div class="rule" aria-hidden="true"></div>
 <p class="lead">${esc(config.description)}</p>
@@ -35,8 +35,9 @@ export default {
 <div class="wrap split split--wide-left">
 <div>
 <p class="eyebrow">Who we are</p>
-<h2 class="display h2 h2--big" id="who">One cause.<br>Many strengths.</h2>
+<h2 class="display h2" id="who">Independent minds.<br>Collective purpose.</h2>
 <div class="prose lead-prose">
+<p>${esc(identity.definition)}</p>
 <p>Hard problems are not solved by one person, one nation or one skill. They are met by people who are each excellent at something different, and who share one cause.</p>
 </div>
 <figure class="quote"><blockquote><p>“${esc(quote)}”</p></blockquote></figure>

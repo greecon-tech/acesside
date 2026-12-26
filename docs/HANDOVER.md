@@ -11,7 +11,7 @@ Everything from the first version **except the Doctrine page**, plus the changes
 | Do not publish the Doctrine | No `/doctrine/` page, no link to it, and the word "Doctrine" appears nowhere on the site (the checker enforces it). `/doctrine` redirects to the home page. |
 | Black-and-white version as the main look | Night version, Bone on Void. Bone bands for rhythm. Beacon amber is the only signal. |
 | Better mobile | Mobile-first; a Menu button on phones (a native disclosure, no JavaScript), thumb-sized tap targets, safe-area padding, the promise on the first screen. |
-| A little new content, inspired by the Brand Book's source of inspiration | "One cause. Many strengths." on the home page, and the closing "Answer the call". |
+| A little new content, inspired by the Brand Book's source of inspiration | The closing "Answer the call". ("One cause. Many strengths." was replaced on 26 Dec 2026 by the founders' own line, see "The identity" below.) |
 | No way to contact the alliance; it reaches out | No forms, no contact page, no contact button, no `hello@` or `security@`, no `security.txt`. |
 
 The founders' corrections to my earlier work: version 2 removed far more than the Doctrine page (Divisions, the Call, Membership, Accountability and most of the home page). Version 4 restores all of that.
@@ -20,10 +20,10 @@ The founders' corrections to my earlier work: version 2 removed far more than th
 
 | Page | Address | Notes |
 | --- | --- | --- |
-| Home | `/` | Promise, "One cause. Many strengths.", Presence, six divisions, the Call, eight Lines, "Answer the call" |
+| Home | `/` | Promise, "The Initiative" descriptor, "Independent minds. Collective purpose." with the definition, Presence, six divisions, the Call, eight Lines, "Answer the call" |
 | Divisions | `/divisions/` | The six divisions in detail |
 | The Call | `/call/` | The six steps. **No form**: it says the site has no form for signals, and that Ace's Side reaches out |
-| Membership | `/membership/` | Five stages with rank marks, four duties, call signs, the Oath. **No application form**: membership begins with an invitation |
+| Membership | `/membership/` | "The right people" with the five core principles, five stages with rank marks, four duties, call signs, the Oath. **No application form**: membership begins with an invitation |
 | Accountability | `/accountability/` | Ten Articles, eight Lines, governance, what can never change, reports |
 | Legal notice, Privacy, Accessibility | `/legal/` `/privacy/` `/accessibility/` | |
 | Not found | `/404.html` | |
@@ -58,7 +58,7 @@ Each is one line in `src/content.mjs`:
 
 ## The new copy, and the inspiration
 
-**The founders' quote:** “A team of people, standing together in service of humanity.” It is set as a pull quote on the home page, under "One cause. Many strengths.", with no attribution (`quote` in `src/content.mjs`). It did not come from the Brand Book or the Doctrine PDFs, so the founders supplied it directly.
+**The founders' quote:** “A team of people, standing together in service of humanity.” It is set as a pull quote on the home page, under the definition of Ace’s Side, with no attribution (`quote` in `src/content.mjs`). It did not come from the Brand Book or the Doctrine PDFs, so the founders supplied it directly.
 
 **Purpose, in public words:** "Building Presence is why Ace's Side exists." It opens the Presence section on the home page, whose label is now "Why we exist". Stated this way it is the founders' purpose in the coded form they use publicly.
 
@@ -89,6 +89,23 @@ The rest of the new copy:
 "Hard problems are not solved by one person, one nation or one skill. They are met by people who are each excellent at something different, and who share one cause." and the closing "There is no form to fill in and no address to write to. When there is a place for you, or a need we can meet together, we reach out."
 
 The Brand Book says Ace's Side takes three things from its source of inspiration: *a team of distinct specialists, one shared cause, and the readiness to answer a call*. The new copy is built on those three. **The source is never named on the site, and none of its words, phrases or imagery are used.** The Brand Book is explicit that this is private inspiration and that its owner holds trademarks on those names and phrases. The checker fails the build if the name, "assemble", "heroes", "superpowers", "mightiest" or similar words appear.
+
+## The identity (26 Dec 2026)
+
+The founders set out this identity: **ACE'S SIDE, THE INITIATIVE.** The line **"Independent minds. Collective purpose."** The definition: *a compact international alliance bringing together exceptional individuals to develop and execute meaningful projects through collaboration, discipline and responsibility.* Five core principles: **Excellence, Discretion, Responsibility, Intellectual independence, Collective action.** And one principle about people: *Ace's Side does not depend on a large team. It depends on having the right people.* All of it is in `identity` in `src/content.mjs`, and the verifier checks that it stays.
+
+**What changed on the site.** Home: the small line above the promise reads "Ace's Side · The Initiative"; "Who we are" now carries the line as its heading and the definition as its first paragraph (it replaces "One cause. Many strengths.", which was my own wording, not the founders'). Membership: a new first section, "The right people", with the line about people and the five core principles.
+
+**What I did not change, on purpose.** It all stands: the promise "When the world needs us, we are here", the description in the hero, the page title and the social-card text (all built on Presence and on answering the world's need), the six divisions, the Call, the Oath, the Articles and the Lines. The new identity sits beside them; none of the Brand Book's or the founding text's wording was removed. The logo is untouched: no descriptor was added under the approved Emblem and name.
+
+**Not published.** The identity text came with a recommendation that named organisations and films as inspiration. That is internal direction and is not on the site or in this repository, and the verifier now also refuses two of those names in public copy. The one idea kept from it is the principle about people, above.
+
+**Questions for the founders.**
+1. Should the new definition **replace** the hero description and the page title (so the site opens with "a compact international alliance" and not "a leadership alliance that answers when the world needs it, … through Presence")? I left both, because they carry Presence and the Call.
+2. Should "THE INITIATIVE" be added **under the logo** in the Emblem lockup? That changes the approved logo files and the brand exports.
+3. "Exceptional individuals" is the founders' wording and is used as written. The Brand Book's voice rule is "show, don't boast"; confirm the word.
+4. "Discretion" as a published principle sits beside the yearly public report on missions, funding and mistakes (Accountability). I read them as compatible (discretion about people and operations, openness about results). Confirm.
+5. The introduction social post still carries the older line ("A leadership alliance that answers when the world needs it…"), which matches the site's hero. Say the word and I will make a version with the new definition.
 
 ## No way to contact the alliance
 

@@ -163,6 +163,18 @@ export const taglines = {
   campaign: 'Answer the call.',
 };
 
+// The identity the founders set out on 26 Dec 2026: a descriptor, a line, a one-sentence definition, five core principles and
+// one principle about people. It ADDS to the wording above; no line of the Brand Book or the founding text was removed.
+// The reference points that came with it (organisations and films named as inspiration) are internal direction: they are not
+// published and not written in this repository.
+export const identity = {
+  descriptor: 'The Initiative',
+  tagline: 'Independent minds. Collective purpose.',
+  definition: 'Ace’s Side is a compact international alliance bringing together exceptional individuals to develop and execute meaningful projects through collaboration, discipline and responsibility.',
+  principles: ['Excellence', 'Discretion', 'Responsibility', 'Intellectual independence', 'Collective action'],
+  rightPeople: 'Ace’s Side does not depend on a large team. It depends on having the right people.',
+};
+
 // A line of the founders', set as a quote on the home page. No attribution: it is the alliance's own.
 export const quote = 'A team of people, standing together in service of humanity.';
 

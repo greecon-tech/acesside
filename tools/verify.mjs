@@ -16,6 +16,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startServer } from './serve.mjs';
 import { leaks } from './guard.mjs';
+import { identity } from '../src/content.mjs';
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,7 +62,9 @@ const urlOf = (f) => '/' + f.slice(pub.length + 1).replace(/index\.html$/, '');
 const html = Object.fromEntries(pageFiles.map((f) => [urlOf(f), readFileSync(f, 'utf8')]));
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&shy;/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ');
 
-const BANNED = /\b(avengers?|marvel|assemble|armies|army|soldiers?|troops?|empire|conquest|dominion|save the world|heroes|super-?heroes?|superpowers?|mightiest|destiny|awakened|the chosen|chosen (one|ones|few|people))\b/i;
+const BANNED = /\b(avengers?|marvel|assemble|armies|army|soldiers?|troops?|empire|conquest|dominion|save the world|heroes|super-?heroes?|superpowers?|mightiest|destiny|awakened|the chosen|chosen (one|ones|few|people)|the king.?s man)\b/i;
+// A film title that came with the founders' identity as internal direction (case-sensitive, so the ordinary phrase "the international community" is fine).
+const REFERENCE_TITLE = /\bThe International\b/;
 // Founders' decision (25 Nov 2026): the Doctrine is not published. There is no /doctrine/ page, no link to
 // one, and the word does not appear anywhere the site serves. Everything else on the site is public.
 const CONFIDENTIAL = /\bdoctrines?\b/i;
@@ -75,6 +78,7 @@ for (const [u, h] of Object.entries(html)) {
   const t = text(h);
   ok(!BANNED.test(t), u, `banned word in copy: ${t.match(BANNED)?.[0]}`);
   ok(!BANNED.test(h), u, `banned word in markup: ${h.match(BANNED)?.[0]}`);
+  ok(!REFERENCE_TITLE.test(t), u, 'an internal reference point is in the public copy');
   ok(!CONFIDENTIAL.test(t), u, `the Doctrine must not be mentioned: ${t.match(CONFIDENTIAL)?.[0]}`);
   ok(!CONFIDENTIAL.test(h), u, `the Doctrine must not be mentioned: ${h.match(CONFIDENTIAL)?.[0]}`);
   ok(!/user-scalable\s*=\s*no|maximum-scale/.test(h), u, 'viewport must allow pinch zoom');
@@ -131,6 +135,18 @@ for (const gone of ['doctrine', 'contact', 'thanks', '.well-known']) ok(!existsS
     ok(new RegExp(`<h1[^>]*>${i.name}</h1>`).test(html[`/initiatives/${i.slug}/`] || ''), 'initiatives', `/initiatives/${i.slug}/ headline must be the initiative name`);
   }
   ok('/initiatives/' in html, 'initiatives', '/initiatives/ was not published');
+}
+{
+  // The founders' identity (26 Dec 2026): descriptor and line on the home page, the definition, and the five principles with the
+  // line about people on the membership page. All of it must stay, exactly as written.
+  const id = identity;
+  const home = text(html['/'] || ''), mem = text(html['/membership/'] || '');
+  ok(home.includes(`Ace’s Side · ${id.descriptor}`), 'identity', 'the home page must carry the descriptor "The Initiative" beside the name');
+  ok(home.includes(id.tagline), 'identity', `the home page must carry the line "${id.tagline}"`);
+  ok(home.includes(id.definition), 'identity', 'the home page must carry the definition of Ace’s Side');
+  ok(mem.includes(id.rightPeople), 'identity', 'the membership page must carry "the right people" line');
+  for (const p of id.principles) ok(mem.includes(p), 'identity', `the membership page must list the principle "${p}"`);
+  ok(id.principles.length === 5, 'identity', 'the founders set five core principles');
 }
 const titles = Object.values(html).map((h) => h.match(/<title>([^<]*)/)[1]);
 ok(new Set(titles).size === titles.length, 'site', 'duplicate <title> values');
@@ -192,6 +208,31 @@ for (const [label, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', 
     await page.close();
   }
   await context.close();
+}
+
+// ---- Headings: no word is ever broken in the middle, at any width -------------------------------
+// The heading style lets a too-wide word break so it cannot overflow; that is a safety net, not a design. A word that does not fit
+// (a long one such as INDEPENDENT in a half-width column) must be fixed by size, so this checks every heading at phone, tablet and
+// desktop widths with the safety net off.
+const HEAD_WIDTHS = [320, 375, 600, 768, 900, 1024, 1100, 1280, 1440];
+console.log(`Heading checks at ${HEAD_WIDTHS.join(', ')} px`);
+{
+  const hctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  for (const u of urls) {
+    const page = await hctx.newPage();
+    await page.goto(base + u, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const w of HEAD_WIDTHS) {
+      await page.setViewportSize({ width: w, height: 900 });
+      const bad = await page.evaluate(() => [...document.querySelectorAll('.display')].filter((el) => {
+        const prev = el.style.overflowWrap; el.style.overflowWrap = 'normal';
+        const broken = el.scrollWidth > el.clientWidth + 1; el.style.overflowWrap = prev; return broken;
+      }).map((el) => el.textContent.trim().slice(0, 32)));
+      ok(bad.length === 0, `${u} [${w}px]`, `a heading word does not fit and would be broken in the middle: ${bad.join(' | ')}`);
+    }
+    await page.close();
+  }
+  await hctx.close();
 }
 
 // ---- Mobile: six phone widths, touch emulation, real device pixel ratio ------------------------
